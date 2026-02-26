@@ -1,3 +1,14 @@
+---
+title: Smart Queue Traffic Analyzer
+emoji: 🚦
+colorFrom: blue
+colorTo: green
+sdk: gradio
+sdk_version: 4.44.0
+app_file: app.py
+pinned: false
+---
+
 # Smart Public Queue Traffic Analyzer
 
 > AI-Powered Decision Assistant with Advanced Analytics for Queue Management
@@ -257,4 +268,4 @@ See [CHANGELOG.md](CHANGELOG.md) for version history and changes.
 
 ---
 
-**Built with ❤️ for efficient queue management**
+**Built with for efficient queue management**
