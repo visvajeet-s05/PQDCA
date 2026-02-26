@@ -1,4 +1,17 @@
 ---
+title: Smart PQTADA
+emoji: 🏃
+colorFrom: green
+colorTo: blue
+sdk: gradio
+sdk_version: 6.6.0
+app_file: app.py
+pinned: false
+short_description: Smart Public Queue Traffic Analyzer and Decision Assistant
+---
+
+
+<!-- ---
 title: Smart Queue Traffic Analyzer
 emoji: 🚦
 colorFrom: blue
@@ -8,7 +21,8 @@ sdk_version: 4.44.0
 python_version: 3.11
 app_file: app.py
 pinned: false
----
+--- -->
+
 
 # Smart Public Queue Traffic Analyzer
 
