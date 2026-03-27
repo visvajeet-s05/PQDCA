@@ -54,6 +54,10 @@ tmp/
 Thumbs.db
 .DS_Store
 
+# Model Files (downloaded at runtime)
+models/
+
+
 # Project Specific
 *.mp4
 *.avi
