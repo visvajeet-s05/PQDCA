@@ -15,13 +15,16 @@ class AppConfig:
         "AI-Powered Decision Assistant with Advanced Analytics"
     )
     
+    # YOLO Detection Settings (primary detector)
+    YOLO_INPUT_SIZE: int = int(os.getenv("YOLO_INPUT_SIZE", "416"))
+    YOLO_CONFIDENCE: float = float(os.getenv("YOLO_CONFIDENCE", "0.3"))
+    YOLO_NMS_THRESHOLD: float = float(os.getenv("YOLO_NMS_THRESHOLD", "0.4"))
+    
+    # HOG Fallback Settings (used if YOLO model unavailable)
     DETECTION_SCALE_THRESHOLD: int = int(os.getenv("DETECTION_SCALE_THRESHOLD", "1600"))
     DETECTION_WIN_STRIDE: int = int(os.getenv("DETECTION_WIN_STRIDE", "8"))
     DETECTION_PADDING: int = int(os.getenv("DETECTION_PADDING", "4"))
     DETECTION_SCALE_FACTOR: float = float(os.getenv("DETECTION_SCALE_FACTOR", "1.05"))
-    HOG_CONFIDENCE_THRESHOLD: float = float(os.getenv("HOG_CONFIDENCE_THRESHOLD", "0.3"))
-    HAAR_MIN_NEIGHBORS: int = int(os.getenv("HAAR_MIN_NEIGHBORS", "3"))
-    NMS_OVERLAP_THRESHOLD: float = float(os.getenv("NMS_OVERLAP_THRESHOLD", "0.4"))
     
     MIN_DISTANCE_THRESHOLD: int = int(os.getenv("MIN_DISTANCE_THRESHOLD", "100"))
     
