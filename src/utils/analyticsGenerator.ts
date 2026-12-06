@@ -75,7 +75,7 @@ export class AnalyticsGenerator {
     ctx.fillRect(0, 0, width, height);
 
     ctx.fillStyle = '#111827';
-    ctx.font = 'bold 20px Inter, sans-serif';
+    ctx.font = 'bold 20px Plus Jakarta Sans, DM Sans, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('COMPREHENSIVE VIDEO ANALYTICS DASHBOARD', width / 2, 36);
     ctx.textAlign = 'left';
@@ -221,7 +221,7 @@ export class AnalyticsGenerator {
     const oy = rect.y + padT;
 
     ctx.fillStyle = '#111827';
-    ctx.font = 'bold 14px Inter, sans-serif';
+    ctx.font = 'bold 14px Plus Jakarta Sans, DM Sans, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(title, rect.x + rect.w / 2, rect.y + 22);
 
@@ -237,7 +237,7 @@ export class AnalyticsGenerator {
       ctx.lineTo(gx, oy + ph);
       ctx.stroke();
       ctx.fillStyle = '#6B7280';
-      ctx.font = '11px Inter, sans-serif';
+      ctx.font = '11px Plus Jakarta Sans, DM Sans, sans-serif';
       ctx.fillText(((maxVal * i) / 4).toFixed(0), gx, oy + ph + 16);
     }
 
@@ -252,7 +252,7 @@ export class AnalyticsGenerator {
       ctx.fillRect(ox, cy - barH / 2, bw, barH);
 
       ctx.fillStyle = '#374151';
-      ctx.font = '12px Inter, sans-serif';
+      ctx.font = '12px Plus Jakarta Sans, DM Sans, sans-serif';
       ctx.textAlign = 'right';
       const lines = label.split('\n');
       lines.forEach((line, lIdx) => {
@@ -260,7 +260,7 @@ export class AnalyticsGenerator {
       });
 
       ctx.fillStyle = '#111827';
-      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.font = 'bold 12px Plus Jakarta Sans, DM Sans, sans-serif';
       ctx.textAlign = 'left';
       ctx.fillText(` ${values[idx].toFixed(1)}`, ox + bw + 4, cy + 4);
     });
@@ -289,7 +289,7 @@ export class AnalyticsGenerator {
     const oy = rect.y + padT;
 
     ctx.fillStyle = '#111827';
-    ctx.font = 'bold 14px Inter, sans-serif';
+    ctx.font = 'bold 14px Plus Jakarta Sans, DM Sans, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(title, rect.x + rect.w / 2, rect.y + 22);
 
@@ -306,12 +306,12 @@ export class AnalyticsGenerator {
 
       if (idx === activeIdx && centerText) {
         ctx.fillStyle = '#FFFFFF';
-        ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.font = 'bold 16px Plus Jakarta Sans, DM Sans, sans-serif';
         ctx.fillText(centerText, bx + barW / 2, by + barH / 2 + 5);
       }
 
       ctx.fillStyle = '#374151';
-      ctx.font = '11px Inter, sans-serif';
+      ctx.font = '11px Plus Jakarta Sans, DM Sans, sans-serif';
       const lines = label.split('\n');
       lines.forEach((line, lIdx) => {
         ctx.fillText(line, bx + barW / 2, oy + ph + 16 + lIdx * 13);
@@ -330,7 +330,7 @@ export class AnalyticsGenerator {
     compliance: number
   ) {
     ctx.fillStyle = '#111827';
-    ctx.font = 'bold 14px Inter, sans-serif';
+    ctx.font = 'bold 14px Plus Jakarta Sans, DM Sans, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(title, rect.x + rect.w / 2, rect.y + 22);
 
@@ -360,10 +360,10 @@ export class AnalyticsGenerator {
     }
 
     ctx.fillStyle = '#111827';
-    ctx.font = 'bold 13px Inter, sans-serif';
+    ctx.font = 'bold 13px Plus Jakarta Sans, DM Sans, sans-serif';
     ctx.fillText(`Compliant: ${compliance.toFixed(1)}%`, cx, cy + radius + 24);
     ctx.fillStyle = '#6B7280';
-    ctx.font = '12px Inter, sans-serif';
+    ctx.font = '12px Plus Jakarta Sans, DM Sans, sans-serif';
     ctx.fillText(`Gap: ${(100 - compliance).toFixed(1)}%`, cx, cy + radius + 42);
     ctx.textAlign = 'left';
   }
@@ -390,7 +390,7 @@ export class AnalyticsGenerator {
     const oy = rect.y + padT;
 
     ctx.fillStyle = '#111827';
-    ctx.font = 'bold 14px Inter, sans-serif';
+    ctx.font = 'bold 14px Plus Jakarta Sans, DM Sans, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(title, rect.x + rect.w / 2, rect.y + 22);
 
@@ -413,7 +413,7 @@ export class AnalyticsGenerator {
       ctx.stroke();
 
       ctx.fillStyle = '#6B7280';
-      ctx.font = '11px Inter, sans-serif';
+      ctx.font = '11px Plus Jakarta Sans, DM Sans, sans-serif';
       ctx.textAlign = 'right';
       const val = minY + ((maxY - minY) * i) / 4;
       ctx.fillText(val.toFixed(0), ox - 6, gy + 4);
@@ -460,7 +460,7 @@ export class AnalyticsGenerator {
     ctx.strokeRect(ox, oy, pw, ph);
 
     ctx.fillStyle = '#374151';
-    ctx.font = '11px Inter, sans-serif';
+    ctx.font = '11px Plus Jakarta Sans, DM Sans, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(xLabel, ox + pw / 2, oy + ph + 30);
 
@@ -491,7 +491,7 @@ export class AnalyticsGenerator {
     const oy = rect.y + padT;
 
     ctx.fillStyle = '#111827';
-    ctx.font = 'bold 14px Inter, sans-serif';
+    ctx.font = 'bold 14px Plus Jakarta Sans, DM Sans, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(title, rect.x + rect.w / 2, rect.y + 22);
 
@@ -508,11 +508,11 @@ export class AnalyticsGenerator {
       ctx.fillRect(bx, by, barW, bh);
 
       ctx.fillStyle = '#111827';
-      ctx.font = 'bold 12px Inter, sans-serif';
+      ctx.font = 'bold 12px Plus Jakarta Sans, DM Sans, sans-serif';
       ctx.fillText(values[idx].toFixed(1), bx + barW / 2, by - 6);
 
       ctx.fillStyle = '#374151';
-      ctx.font = '12px Inter, sans-serif';
+      ctx.font = '12px Plus Jakarta Sans, DM Sans, sans-serif';
       ctx.fillText(label, bx + barW / 2, oy + ph + 18);
     });
 
@@ -523,7 +523,7 @@ export class AnalyticsGenerator {
     ctx.translate(rect.x + 15, oy + ph / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.fillStyle = '#374151';
-    ctx.font = '11px Inter, sans-serif';
+    ctx.font = '11px Plus Jakarta Sans, DM Sans, sans-serif';
     ctx.fillText(yLabel, 0, 0);
     ctx.restore();
     ctx.textAlign = 'left';
@@ -546,7 +546,7 @@ export class AnalyticsGenerator {
     const oy = rect.y + padT;
 
     ctx.fillStyle = '#111827';
-    ctx.font = 'bold 14px Inter, sans-serif';
+    ctx.font = 'bold 14px Plus Jakarta Sans, DM Sans, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(title, rect.x + rect.w / 2, rect.y + 22);
 
@@ -593,7 +593,7 @@ export class AnalyticsGenerator {
     ctx.strokeStyle = '#9CA3AF';
     ctx.strokeRect(ox, oy, pw, ph);
     ctx.fillStyle = '#374151';
-    ctx.font = '11px Inter, sans-serif';
+    ctx.font = '11px Plus Jakarta Sans, DM Sans, sans-serif';
     ctx.fillText('People Count', ox + pw / 2, oy + ph + 30);
     ctx.textAlign = 'left';
   }

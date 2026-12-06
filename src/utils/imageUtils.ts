@@ -1,3 +1,4 @@
+import type { CustomerRole } from '../../shared/operationalContract';
 import { DECISION_COLORS } from '../config/constants';
 import type { Track } from '../core/byteTracker';
 import type { PersonRole, QueueROIConfig } from '../core/queueRoi';
@@ -10,11 +11,14 @@ export function getDecisionColor(waitTime: number): string {
   return DECISION_COLORS.COME_LATER;
 }
 
-const ROLE_COLORS: Record<PersonRole, string> = {
+const ROLE_COLORS: Record<PersonRole | CustomerRole, string> = {
   waiting: '#22C55E',
+  entering: '#38BDF8',
   being_served: '#3B82F6',
+  exiting: '#A78BFA',
   walking_through: '#F59E0B',
   outside: '#94A3B8',
+  unknown: '#94A3B8',
 };
 
 export interface AnnotatedFrameOptions {
@@ -22,7 +26,7 @@ export interface AnnotatedFrameOptions {
   width: number;
   height: number;
   tracks: Track[];
-  rolesByTrackId: Map<number, PersonRole>;
+  rolesByTrackId: Map<number, PersonRole | CustomerRole>;
   roi?: QueueROIConfig;
   violations: DistanceViolation[];
   centroids: Centroid[];
@@ -115,7 +119,21 @@ export function annotateQueueFrame(opts: AnnotatedFrameOptions): string {
     ctx.strokeStyle = color;
     ctx.strokeRect(x, y, w, h);
 
-    const tag = `#${track.trackId} ${role === 'being_served' ? 'SRV' : role === 'walking_through' ? 'PASS' : role === 'outside' ? 'OUT' : 'WAIT'} ${(track.score * 100).toFixed(0)}%`;
+    const roleLabel =
+      role === 'being_served'
+        ? 'SRV'
+        : role === 'entering'
+          ? 'ENT'
+          : role === 'exiting'
+            ? 'EXT'
+            : role === 'walking_through'
+              ? 'PASS'
+              : role === 'outside'
+                ? 'OUT'
+                : role === 'unknown'
+                  ? 'UNK'
+                  : 'WAIT';
+    const tag = `#${track.trackId} ${roleLabel} ${(track.score * 100).toFixed(0)}%`;
     const textW = ctx.measureText(tag).width + 8;
     const labelY = Math.max(16, y - 4);
     ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';

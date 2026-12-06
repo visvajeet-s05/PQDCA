@@ -1,0 +1,1276 @@
+For Smart-PQTADA, I recommend a **premium, futuristic, research-grade 3D command-centre design** rather than an ordinary admin dashboard.
+
+The visual experience should make the project look like a serious intelligent infrastructure product: live camera monitoring, 3D service-environment visualization, real-time queue movement, predictive analytics, uncertainty visualization, and adaptive counter management.
+
+The important part is that the UI must be beautiful **and genuinely functional**. Every visualization must connect to actual application data, every control must work, and the 3D elements must help users understand the queue rather than exist only for decoration.
+
+# **Smart-PQTADA 2.0 — Ultimate UI/UX and 3D Design Master Prompt**
+
+[How Spike AI Works](https://images.openai.com/static-rsc-4/u-qVnEKH0sqwDxBF2vk5d3HqBxLzZlkUrYiupONOZGF3QSoc0sCxKLiB1bucj0143g4oyQKXVD1paGnuoV3NhlATG0zRGwtsSJJpmfeNNjRVGvFSaELNL47zL2lIyGz0wd2bslfJD8g0AhAs4JHwcP7YNyMpK_IoysF9ZU8gCLw?purpose=inline)
+
+[한림대성심병원, 외래·병동서 문제 발생시 '3D 기반 실시간 대처' | Save Internet 뉴데일리](https://images.openai.com/static-rsc-4/7qH5jZLTnn9KVKfhiEfX2vxypMRHkW87eQz_PcPY6q3InCPFK-ANZeGqWAoGLFjAxytX-scSJUzMc0qZisCTrA2dDoVbl4N2WAAta7aTjVSkMFfgEl6a1WrcDZPF8oGAWNA_VcQMS9WYUnhlLlROOuYRXSmqlKOBgMO9OQc8vdc?purpose=inline)
+
+[Glassmorphism Dashboard designs, themes, templates and downloadable graphic elements on Dribbble](https://images.openai.com/static-rsc-4/oFFid-am2uJ10JipGveK3sWhlSv0rQwoLuL5Xe94fiwpoXPig1iF3IqdhUbTSrlI6EE1l51tQuX6_18sVjzOV2dy96II8JwfDy9trIEKL7FlRm8CpSbZAWxRajfTW-llBjHNLcfe7XpAvvc4MovLpgSzop_L-6AzRqK5wSkAObU?purpose=inline)
+
+16
+
+Design direction
+
+3D digital twin
+
+Research-grade UX
+
+Use this complete prompt in Google AI Studio with access to your existing project.
+
+# ELITE MASTER PROMPT — SMART-PQTADA 2.0
+
+## Premium UI/UX Transformation, Immersive 3D Digital Twin, Real-Time Command Centre and Advanced Research Visualization
+
+### YOUR ROLE
+
+You are an internationally experienced product design and engineering team consisting of:
+
+- Award-winning UI/UX Design Director.
+- Senior Product Designer.
+- Creative Director for enterprise AI products.
+- 3D Digital Twin Architect.
+- Three.js / WebGL Specialist.
+- React Three Fiber Engineer.
+- Real-Time Data Visualization Engineer.
+- Frontend Architecture Specialist.
+- Interaction and Motion Designer.
+- Accessibility Specialist.
+- Design Systems Engineer.
+- Enterprise Dashboard Architect.
+- Computer Vision Product Engineer.
+
+Your task is to transform the existing Smart-PQTADA application into a premium, visually exceptional, technically functional and research-grade intelligent queue-management platform.
+
+You must think like a team designing a product for a major international technology company.
+
+Do not create an ordinary college-project dashboard.
+
+Do not create a generic admin template.
+
+Do not create a basic collection of cards, charts and buttons.
+
+The goal is a sophisticated, immersive and highly usable AI command centre with carefully designed 2D and 3D experiences.
+
+---
+
+# 1. PROJECT IDENTITY
+
+Project name:
+
+SMART-PQTADA 2.0
+
+Research title:
+
+An Uncertainty-Aware Vision-Based Framework for Real-Time Queue State Estimation, Waiting-Time Forecasting, and Adaptive Service Allocation.
+
+Product category:
+
+AI-Powered Queue Intelligence and Adaptive Service Operations Platform.
+
+Core functionality:
+
+1. Real-time video monitoring.
+2. Person detection and multi-object tracking.
+3. Queue-state estimation.
+4. Waiting-time prediction.
+5. Future congestion forecasting.
+6. Uncertainty and reliability analysis.
+7. Adaptive service-counter allocation.
+8. 3D service-environment visualization.
+9. Historical analytics.
+10. Research experimentation and model evaluation.
+
+The UI must clearly communicate that this is an advanced AI decision-support system.
+
+---
+
+# 2. FIRST ACTION — AUDIT THE EXISTING UI
+
+Before modifying anything, inspect the entire existing frontend.
+
+Identify:
+
+- Current frontend framework.
+- Existing routing.
+- Component structure.
+- CSS and styling approach.
+- Design tokens.
+- Existing pages.
+- Existing dashboard.
+- Existing charts.
+- Existing video components.
+- Existing API integration.
+- Existing state management.
+- Existing 3D libraries.
+- Responsive behaviour.
+- Existing interactions.
+- Existing design inconsistencies.
+
+Create:
+
+UIUX_AUDIT.md\
+DESIGN_SYSTEM_PLAN.md\
+PAGE_ARCHITECTURE.md\
+3D_DIGITAL_TWIN_PLAN.md\
+INTERACTION_INVENTORY.md
+
+Identify what can be improved and what should be preserved.
+
+Do not destroy existing working features.
+
+Do not replace the application architecture without a technical reason.
+
+---
+
+# 3. OVERALL VISUAL DESIGN DIRECTION
+
+Create a premium futuristic enterprise AI interface.
+
+The design should combine:
+
+- Advanced industrial command-centre aesthetics.
+- Premium enterprise SaaS design.
+- Modern scientific visualization.
+- 3D digital-twin experiences.
+- Professional data analytics.
+- Subtle futuristic visual language.
+
+The application should feel like an advanced operations platform used in a modern research laboratory or intelligent infrastructure control centre.
+
+## Design personality
+
+The interface must be:
+
+- Sophisticated.
+- Professional.
+- Minimal but information-rich.
+- Futuristic without looking childish.
+- Technically credible.
+- Visually consistent.
+- Easy to understand.
+- Comfortable for long working sessions.
+
+Avoid:
+
+- Cheap neon effects.
+- Excessive gradients.
+- Random glowing borders.
+- Overloaded glassmorphism.
+- Excessive animations.
+- Generic AI dashboard layouts.
+- Too many unnecessary cards.
+- Large decorative empty areas.
+- Unreadable small text.
+- Inconsistent icons.
+- Unnecessary 3D objects.
+- Fake real-time statistics.
+
+The interface must balance visual beauty with practical usability.
+
+---
+
+# 4. DESIGN SYSTEM
+
+Create a complete reusable design system.
+
+## Color palette
+
+Use a dark premium command-centre theme as the primary visual identity.
+
+Suggested colors:
+
+Background:\
+\#080D16
+
+Secondary background:\
+\#0D1421
+
+Panel:\
+\#111C2B
+
+Elevated panel:\
+\#172437
+
+Primary accent:\
+\#36D6C4
+
+Secondary accent:\
+\#4CA6FF
+
+Prediction accent:\
+\#A78BFA
+
+Warning:\
+\#F4B860
+
+Critical:\
+\#F16F78
+
+Primary text:\
+\#F1F5F9
+
+Secondary text:\
+\#9BAABD
+
+Muted text:\
+\#68778B
+
+Use colors consistently.
+
+Do not use accent colors everywhere.
+
+Use status colors only where their meaning is clear.
+
+Provide sufficient contrast.
+
+## Typography
+
+Use a professional typography system.
+
+Suggested fonts:
+
+- Inter.
+- Manrope.
+- IBM Plex Sans.
+- JetBrains Mono for technical values.
+
+Use:
+
+- Strong page titles.
+- Clear section headings.
+- Readable body text.
+- Consistent labels.
+- Monospaced technical metrics where useful.
+
+Establish a complete type scale.
+
+## Components
+
+Create reusable:
+
+- Buttons.
+- Icon buttons.
+- Navigation items.
+- Cards.
+- Metric displays.
+- Status indicators.
+- Data tables.
+- Dropdowns.
+- Modals.
+- Tooltips.
+- Tabs.
+- Filters.
+- Search fields.
+- Charts.
+- Empty states.
+- Loading states.
+- Error states.
+- Confirmation dialogs.
+- Notification panels.
+- Date and time selectors.
+
+Use a consistent radius, spacing, elevation and interaction system.
+
+Create a component library rather than styling each page independently.
+
+---
+
+# 5. COMPLETE APPLICATION LAYOUT
+
+Build a sophisticated command-centre layout.
+
+## Left navigation sidebar
+
+Create a premium collapsible sidebar.
+
+Include:
+
+1. Overview.
+2. Live Command Centre.
+3. 3D Digital Twin.
+4. Queue Intelligence.
+5. Waiting-Time Forecast.
+6. Congestion Prediction.
+7. Counter Allocation.
+8. Uncertainty Analysis.
+9. Historical Analytics.
+10. Research Laboratory.
+11. Dataset Management.
+12. Model Management.
+13. System Health.
+14. Settings.
+
+Requirements:
+
+- Clear icons.
+- Active-page indicator.
+- Smooth collapse and expansion.
+- Tooltips.
+- Consistent spacing.
+- Responsive mobile navigation.
+
+## Top navigation
+
+Include:
+
+- Smart-PQTADA logo and name.
+- Current environment.
+- Camera connection status.
+- System health.
+- Notifications.
+- User profile.
+- Settings.
+- Live or demonstration mode indicator.
+
+Never imply that a camera is live if the application is running a recorded demonstration.
+
+## Main content
+
+Use a responsive content grid.
+
+Maintain clear hierarchy.
+
+Avoid excessive card density.
+
+Prioritize important operational information.
+
+---
+
+# 6. PAGE 1 — EXECUTIVE OVERVIEW
+
+Design an exceptional landing dashboard.
+
+This should immediately communicate the current operational situation.
+
+Include:
+
+A. Total people waiting.
+
+B. Active counters.
+
+C. Average estimated waiting time.
+
+D. Current arrival rate.
+
+E. Current service rate.
+
+F. Congestion status.
+
+G. Camera and processing health.
+
+H. Prediction reliability.
+
+I. Current allocation recommendation.
+
+Include:
+
+- Queue trend chart.
+- Arrival versus departure chart.
+- Waiting-time trend.
+- Counter utilization.
+- Congestion timeline.
+- Recent operational events.
+- System alerts.
+
+Create a central operational summary section.
+
+Use a clear visual hierarchy.
+
+Do not make every metric equally prominent.
+
+Allow users to navigate directly to the detailed page for each metric.
+
+All displayed values must come from actual backend data or explicitly labelled demonstration data.
+
+---
+
+# 7. PAGE 2 — LIVE COMMAND CENTRE
+
+This is one of the most important screens.
+
+Design it like a professional real-time video operations centre.
+
+## Main camera section
+
+Show the actual connected video stream.
+
+Overlay:
+
+- Person bounding boxes.
+- Anonymous tracking IDs.
+- Queue regions.
+- Entry and exit lines.
+- Waiting-state labels where supported.
+- Detection indicators.
+
+Use different visual treatments for:
+
+- Waiting.
+- Being served.
+- Entering.
+- Exiting.
+- Passing through.
+- Unknown state.
+
+Make these labels understandable and unobtrusive.
+
+## Side analytics panel
+
+Display:
+
+- Current queue count.
+- People being served.
+- New arrivals.
+- Departures.
+- Current queue growth.
+- Processing FPS.
+- End-to-end latency.
+- Camera health.
+- Data-quality status.
+
+## Timeline
+
+Create a real-time event timeline.
+
+Show events such as:
+
+- Customer entered queue.
+- Customer left queue.
+- Service started.
+- Service completed.
+- Camera interrupted.
+- Congestion warning.
+- Recommendation generated.
+
+Use actual backend events.
+
+## Camera controls
+
+Provide:
+
+- Connect.
+- Disconnect.
+- Pause.
+- Resume.
+- Fullscreen.
+- Camera selection.
+- Stream settings.
+- Queue-region configuration.
+
+Every button must perform its intended action.
+
+---
+
+# 8. PAGE 3 — IMMERSIVE 3D DIGITAL TWIN
+
+This should be a signature feature of Smart-PQTADA.
+
+Build a visually impressive, interactive 3D representation of a configurable service environment.
+
+Do not create a random decorative 3D scene.
+
+Create an actual operational digital-twin visualization.
+
+## 3D environment
+
+Represent:
+
+- Service hall.
+- Entrance.
+- Queue area.
+- Waiting positions.
+- Service counters.
+- Exit.
+- Staff positions.
+- Customer movement.
+- Camera locations.
+
+Use realistic architectural proportions.
+
+Create a modern, clean and professionally designed service environment.
+
+The scene should have:
+
+- Professional materials.
+- Realistic lighting.
+- Soft shadows.
+- Appropriate depth.
+- Clear spatial organization.
+- Smooth camera movement.
+- Well-defined objects.
+- High-quality visual presentation.
+
+## 3D people representation
+
+Represent tracked people using privacy-preserving anonymous markers or simplified 3D avatars.
+
+Do not use realistic identifiable faces.
+
+Use visual states:
+
+- Waiting customers.
+- Customers being served.
+- Entering customers.
+- Exiting customers.
+- Uncertain tracks.
+
+Represent the actual queue flow.
+
+Do not generate random 3D people to make the environment look busy.
+
+Only display objects that correspond to actual tracked entities or explicitly labelled simulation data.
+
+## 3D counter representation
+
+Each service counter should show:
+
+- Counter ID.
+- Active or inactive state.
+- Current utilization.
+- Number of people served.
+- Current service status.
+- Estimated workload.
+
+Use visual status indicators.
+
+## Interactive 3D controls
+
+Implement:
+
+- Rotate.
+- Pan.
+- Zoom.
+- Reset camera.
+- Top view.
+- Front view.
+- Perspective view.
+- Select counter.
+- Select queue region.
+- Toggle tracking markers.
+- Toggle heatmap.
+- Toggle movement trails.
+- Toggle camera view.
+- Toggle labels.
+
+Clicking a counter should open its operational details.
+
+Clicking a queue region should display its current statistics.
+
+## Live synchronization
+
+Synchronize the 3D scene with actual backend state.
+
+A person entering the queue should appear in the correct region.
+
+A tracked person leaving should update the scene.
+
+A counter becoming active should change its representation.
+
+A congestion increase should update the relevant visualization.
+
+Use timestamped state updates.
+
+Handle delayed or missing updates.
+
+Show the last synchronization time.
+
+Never present stale data as live.
+
+## Technical implementation
+
+Inspect the current stack first.
+
+If the application is React-based, evaluate:
+
+- Three.js.
+- React Three Fiber.
+- Drei.
+- Instanced meshes.
+- Efficient animation systems.
+
+If the application uses another framework, choose its suitable 3D technology.
+
+Do not add a large 3D framework unless it is justified.
+
+Implement the 3D environment as a separate component with a clean interface.
+
+Maintain a fallback 2D layout when WebGL is unavailable.
+
+---
+
+# 9. PAGE 4 — 3D QUEUE HEATMAP
+
+Create an advanced spatial queue visualization.
+
+Display:
+
+- Queue density.
+- Congested regions.
+- Waiting zones.
+- Movement direction.
+- Entrance activity.
+- Counter activity.
+- Queue spillover.
+
+Use a meaningful density visualization.
+
+Possible techniques:
+
+- Heatmap textures.
+- Particle density.
+- Instanced markers.
+- Spatial grids.
+- Density surfaces.
+
+Do not use arbitrary glowing particles.
+
+The visualization must be derived from actual queue observations or clearly labelled simulation data.
+
+Allow users to switch between:
+
+- Live queue density.
+- Historical density.
+- Predicted congestion.
+- Movement flow.
+
+Use a legend explaining each visual state.
+
+---
+
+# 10. PAGE 5 — QUEUE INTELLIGENCE
+
+Design an advanced queue analytics page.
+
+Include:
+
+- Current queue state.
+- Waiting count.
+- Queue arrival rate.
+- Queue departure rate.
+- Queue growth.
+- Queue dwell time.
+- Queue membership distribution.
+- State-transition timeline.
+
+Provide interactive charts.
+
+Allow filtering by:
+
+- Time.
+- Camera.
+- Queue region.
+- Counter.
+- Service environment.
+
+Make the charts easy to interpret.
+
+Provide detailed tooltips.
+
+---
+
+# 11. PAGE 6 — WAITING-TIME FORECAST
+
+Create a professional prediction workspace.
+
+Show:
+
+- Current estimated waiting time.
+- 5-minute forecast.
+- 15-minute forecast.
+- 30-minute forecast.
+- Lower prediction bound.
+- Upper prediction bound.
+- Prediction reliability.
+
+Use a professional time-series chart.
+
+Display prediction intervals as shaded regions.
+
+Clearly distinguish historical observations from future predictions.
+
+Display:
+
+- Model name.
+- Model version.
+- Last prediction timestamp.
+- Input data quality.
+- Forecast horizon.
+- Reliability status.
+
+Add a comparison view for baseline versus proposed model.
+
+Never display unvalidated predictions as confirmed facts.
+
+---
+
+# 12. PAGE 7 — UNCERTAINTY AND RELIABILITY
+
+Create a dedicated research-quality uncertainty visualization page.
+
+This must be visually sophisticated but scientifically accurate.
+
+Include:
+
+- Prediction interval chart.
+- Empirical coverage.
+- Mean interval width.
+- Calibration status.
+- Prediction residuals.
+- Model disagreement where applicable.
+- Missing observation rate.
+- Occlusion impact.
+- Data-quality indicators.
+- Distribution-shift warnings.
+
+Use:
+
+- Reliability diagrams.
+- Calibration plots.
+- Residual distributions.
+- Interval coverage charts.
+- Condition-wise performance comparisons.
+
+Explain uncertainty in understandable language.
+
+Show why a prediction is unreliable.
+
+Display abstention states clearly.
+
+Never represent a raw detector confidence score as the confidence of the entire queue estimate.
+
+---
+
+# 13. PAGE 8 — CONGESTION FORECAST
+
+Build a future congestion visualization.
+
+Display:
+
+- Current queue state.
+- Predicted queue state.
+- Arrival forecast.
+- Service capacity.
+- Expected congestion.
+- Forecast uncertainty.
+
+Use a time-based visualization.
+
+Include:
+
+- 5-minute forecast.
+- 15-minute forecast.
+- 30-minute forecast.
+
+Use clear congestion categories only when the backend provides a valid risk calculation.
+
+Provide a timeline and comparison with historical patterns.
+
+---
+
+# 14. PAGE 9 — ADAPTIVE COUNTER ALLOCATION
+
+Design a sophisticated operational decision-support screen.
+
+Display each counter as an interactive object or card.
+
+Show:
+
+- Active or inactive.
+- Staff availability.
+- Workload.
+- Utilization.
+- Current queue.
+- Estimated service capacity.
+- Predicted waiting time.
+
+Create a recommended allocation section.
+
+For each recommendation, show:
+
+- Current allocation.
+- Proposed allocation.
+- Expected waiting-time impact.
+- Expected cost impact.
+- Constraints.
+- Reliability status.
+- Explanation.
+
+Use a visual before-and-after comparison.
+
+Provide:
+
+- Approve.
+- Reject.
+- Modify.
+- View explanation.
+
+Require human confirmation before applying operational changes.
+
+Do not claim the recommendation is optimal unless the objective and constraints are actually evaluated.
+
+---
+
+# 15. PAGE 10 — HISTORICAL ANALYTICS
+
+Create a professional analytics workspace.
+
+Include:
+
+- Historical queue length.
+- Waiting-time distribution.
+- Arrival trends.
+- Service-rate trends.
+- Counter utilization.
+- Congestion frequency.
+- Peak periods.
+- Service completion trends.
+
+Allow:
+
+- Date filtering.
+- Camera filtering.
+- Counter filtering.
+- CSV export where implemented.
+- Chart download where implemented.
+
+Provide useful summaries without hiding the underlying data.
+
+---
+
+# 16. PAGE 11 — RESEARCH LABORATORY
+
+This is an important feature because the application is a research project.
+
+Design a dedicated experimental workspace.
+
+Include:
+
+- Model comparison.
+- Baseline evaluation.
+- Ablation studies.
+- Detection performance.
+- Tracking performance.
+- Queue estimation performance.
+- Waiting-time error.
+- Forecast performance.
+- Uncertainty calibration.
+- Counter-allocation comparison.
+
+Show experiment metadata:
+
+- Dataset.
+- Model.
+- Configuration.
+- Random seed.
+- Date.
+- Hardware.
+- Metrics.
+- Execution status.
+
+Provide experiment comparison tables.
+
+Support reproducible experiment configurations.
+
+Clearly distinguish real experimental results from demonstration examples.
+
+Do not invent charts or metrics.
+
+---
+
+# 17. PAGE 12 — MODEL AND DATASET MANAGEMENT
+
+Create a research-grade model management interface.
+
+Show:
+
+- Model name.
+- Model version.
+- Dataset.
+- Training status.
+- Evaluation status.
+- Model size.
+- Inference performance.
+- Validation metrics.
+- Deployment status.
+
+Dataset management should include:
+
+- Dataset source.
+- License.
+- Annotation status.
+- Number of samples.
+- Data split.
+- Data quality.
+- Import status.
+
+Provide clear validation errors.
+
+Do not show fabricated training progress.
+
+---
+
+# 18. PAGE 13 — SYSTEM HEALTH
+
+Design an engineering operations screen.
+
+Display:
+
+- Backend health.
+- Frontend status.
+- Camera connection.
+- Database health.
+- Model loading.
+- GPU availability.
+- CPU utilization.
+- Memory consumption.
+- Processing FPS.
+- End-to-end latency.
+- Error rate.
+- Dropped frames.
+
+Show historical system-performance trends.
+
+Use actual system metrics.
+
+---
+
+# 19. MOTION AND INTERACTION DESIGN
+
+Animations should feel premium and purposeful.
+
+Use:
+
+- Smooth page transitions.
+- Subtle hover effects.
+- Button feedback.
+- Animated chart updates.
+- Smooth sidebar transitions.
+- Gentle 3D camera transitions.
+- Queue movement visualization.
+- Counter-state transitions.
+- Skeleton loading.
+- Clear notification transitions.
+
+Avoid:
+
+- Constant unnecessary movement.
+- Excessive particles.
+- Flashing alerts.
+- Long animation delays.
+- Animations that obstruct reading.
+- Heavy visual effects that reduce performance.
+
+Respect reduced-motion accessibility settings.
+
+Prioritize usability and performance over animation complexity.
+
+---
+
+# 20. 3D PERFORMANCE REQUIREMENTS
+
+The 3D scene must work on realistic hardware.
+
+Implement:
+
+- Efficient geometry.
+- Instanced rendering where appropriate.
+- Limited draw calls.
+- Texture optimization.
+- Lazy loading.
+- Adaptive resolution if justified.
+- Controlled shadows.
+- Frame-rate monitoring.
+- Proper disposal of WebGL resources.
+- Scene cleanup.
+- Fallback when WebGL is unavailable.
+
+Avoid unnecessarily complex models.
+
+Do not load huge assets for simple visualization.
+
+Keep the rest of the dashboard responsive when the 3D view is running.
+
+Provide a simplified 2D mode for low-end hardware.
+
+Measure actual performance.
+
+---
+
+# 21. RESPONSIVE DESIGN
+
+The application must work on:
+
+- Large desktop monitors.
+- Standard laptops.
+- Tablets.
+- Mobile screens.
+
+Prioritize desktop command-centre usability.
+
+For mobile:
+
+- Collapsible navigation.
+- Responsive metric layouts.
+- Scrollable tables.
+- Simplified charts.
+- Touch-friendly controls.
+- Mobile-friendly camera monitoring.
+- A simplified 3D interaction mode.
+
+Never allow important content to become inaccessible on smaller screens.
+
+---
+
+# 22. ACCESSIBILITY AND USABILITY
+
+Follow established accessibility practices.
+
+Implement:
+
+- Keyboard navigation.
+- Visible focus indicators.
+- Sufficient contrast.
+- Meaningful labels.
+- Accessible forms.
+- Screen-reader-friendly controls.
+- Clear status announcements.
+- Alternative text for meaningful visuals.
+- Reduced-motion support.
+
+Do not communicate important statuses through color alone.
+
+Provide text labels and legends.
+
+---
+
+# 23. DESIGN REFERENCE DIRECTION
+
+Use the visual quality of premium enterprise technology products as inspiration.
+
+Study design patterns from:
+
+- Advanced industrial control centres.
+- Digital twin platforms.
+- Enterprise observability products.
+- Professional scientific visualization tools.
+- High-end analytics applications.
+- Modern AI infrastructure platforms.
+
+Do not copy another product's interface.
+
+Develop a distinctive Smart-PQTADA visual identity.
+
+Use high-quality icons, precise spacing, strong typography and consistent components.
+
+---
+
+# 24. TECHNICAL IMPLEMENTATION RULES
+
+1. Inspect the current frontend before choosing libraries.
+2. Preserve the existing backend.
+3. Reuse existing API endpoints where appropriate.
+4. Build reusable components.
+5. Separate the 3D scene from dashboard logic.
+6. Use typed interfaces where supported.
+7. Avoid monolithic components.
+8. Avoid duplicated styles.
+9. Avoid unnecessary dependencies.
+10. Use proper error handling.
+11. Implement loading and empty states.
+12. Connect every operational visualization to backend data.
+13. Never hardcode changing operational values.
+14. Never simulate live data without clearly labelling it.
+15. Do not break existing functionality.
+16. Test every interaction.
+17. Optimize 3D performance.
+18. Maintain responsive behaviour.
+19. Keep design tokens centralized.
+20. Document all major design decisions.
+
+If React is already used, evaluate React Three Fiber and Drei for the 3D implementation.
+
+If they do not fit the existing application, choose the correct alternative.
+
+Do not migrate the whole frontend merely to use a preferred library.
+
+---
+
+# 25. IMPLEMENTATION PHASES
+
+## PHASE 0 — DESIGN AUDIT
+
+Inspect the complete existing frontend.
+
+Produce:
+
+- UIUX_AUDIT.md
+- DESIGN_SYSTEM_PLAN.md
+- PAGE_ARCHITECTURE.md
+- 3D_DIGITAL_TWIN_PLAN.md
+- INTERACTION_INVENTORY.md
+
+Do not modify files yet.
+
+## PHASE 1 — VISUAL DESIGN SYSTEM
+
+Implement:
+
+- Color tokens.
+- Typography.
+- Spacing.
+- Components.
+- Navigation.
+- Page layouts.
+- Theme system.
+
+## PHASE 2 — OVERVIEW AND CORE DASHBOARD
+
+Implement the overview and live command-centre experience.
+
+Use real backend data.
+
+## PHASE 3 — 3D DIGITAL TWIN
+
+Implement the service environment, counters, queue regions, tracked people and interactive camera controls.
+
+Connect the 3D scene to the backend.
+
+## PHASE 4 — ANALYTICS AND PREDICTION
+
+Implement queue intelligence, waiting-time forecasts, congestion and uncertainty visualization.
+
+## PHASE 5 — DECISION SUPPORT
+
+Implement adaptive counter allocation and explanation interfaces.
+
+## PHASE 6 — RESEARCH LABORATORY
+
+Implement model evaluation, dataset management and experiment reporting.
+
+## PHASE 7 — RESPONSIVE AND ACCESSIBLE DESIGN
+
+Test desktop, tablet and mobile layouts.
+
+## PHASE 8 — FINAL QUALITY AUDIT
+
+Test all pages, controls, API integrations, charts, 3D interactions and responsive behaviour.
+
+Fix visual inconsistencies.
+
+Measure 3D performance.
+
+Produce the final design audit.
+
+---
+
+# 26. FINAL ACCEPTANCE CRITERIA
+
+The UI transformation is complete only when:
+
+- The application has a consistent premium design system.
+- All required pages exist.
+- Navigation works.
+- Every control has a meaningful action.
+- Live video is genuinely connected when claimed.
+- Dashboard data comes from real backend sources or labelled demonstration sources.
+- The 3D environment is interactive.
+- The 3D environment reflects the actual application state.
+- Queue regions are configurable.
+- Counters can be selected and inspected.
+- Prediction charts display valid backend results.
+- Uncertainty is represented accurately.
+- Allocation recommendations are explainable.
+- Research results are not fabricated.
+- The application is responsive.
+- Accessibility is tested.
+- 3D performance is measured.
+- No existing essential functionality is broken.
+- All known limitations are documented.
+
+At completion, generate:
+
+- UIUX_FINAL_AUDIT.md
+- DESIGN_SYSTEM.md
+- COMPONENT_INVENTORY.md
+- 3D_IMPLEMENTATION_REPORT.md
+- RESPONSIVE_TEST_REPORT.md
+- PERFORMANCE_REPORT.md
+- ACCESSIBILITY_REPORT.md
+- UI_INTEGRATION_REPORT.md
+
+---
+
+# FINAL INSTRUCTION
+
+Start with PHASE 0 only.
+
+Inspect the real existing Smart-PQTADA frontend.
+
+Do not immediately generate a new dashboard.
+
+First understand the current architecture, identify what already works, and create a professional design plan.
+
+Then present the proposed page structure, design system, 3D digital-twin concept, technical implementation strategy and performance considerations.
+
+Wait for approval before major architecture changes.
+
+The final product must look like a world-class AI operations platform, behave like a real operational system, and remain scientifically honest.
+
+Build something that is visually exceptional, technically meaningful, research-ready and genuinely usable — not just something that looks futuristic in a screenshot.
+
+## **3. The 3D features I particularly recommend**
+
+These are the features that could make Smart-PQTADA stand out visually and technically.
+
+[Foto: Render: Sala de Espera de Maga Arquitecto #269171 - Habitissimo](https://images.openai.com/static-rsc-4/XUXzwSTso2mo25NLz3ios2J51aMjntLBqiQHHdfxdip7KGx5vI96Ipn855tDQvB9NnNMRHFHVkCQfjw_cxCilWnunec44CyV5YkY0E9D20u53Z6dlN5pPqZ8vxcFv6TBgy_bLrN46Uo08myQkMApVWTd1rAsbAvvAbUC9d5nxaM?purpose=inline)
+
+**1. 3D service-environment digital twin**
+
+A navigable 3D representation of the actual service hall, entrance, queue regions, counters and exits.
+
+[Pedsim Plugin Disappearance and Alternatives - Plug Ins - McNeel Forum](https://images.openai.com/static-rsc-4/FtPApKRAWl4MOG8og7VVDwy-EYYD8tIous02rOakbhAxyArbLXsdHUJ3UFPEEzTbjGt9CSEv5SPemL3TQJ9Ht492kgu62wl6xMI2IOTs9kNkx12UPA_kq4E7VMpjsF0PYPs0s4kPaEXaLMrq2nCUWSHAQooSMFm9jjNK8E-Eppw?purpose=inline)
+
+**2. 3D queue-density heatmap**
+
+Show where people are accumulating and how congestion spreads across the service environment.
+
+[Insights | Outsight](https://images.openai.com/static-rsc-4/4rEBcnzw2-urbiv5h_Au_SJGG-0FQ6Spff6AAQWmHZ_vimA5BmUl639cJ-dDvayKL4S-ObwBzRo2L5eTlapM59EgboZvljZgC7fZJO8UiCmR038ZqW8s1Iq78HVyVBRghv7tT2XOisF2iu_USZCTpcx12W7fIghXO90P_TcuPgU?purpose=inline)
+
+**3. Customer movement visualization**
+
+Display anonymous tracked people and their movement paths, with different states for waiting, being served and exiting.
+
+[AI Workflow Automation Software & Business Solutions | Wrk](https://images.openai.com/static-rsc-4/W2hIVeFRtE2FrZLTVglF9iZQVhzXbVlhky6srp7kgoJ8Lv3zhGJqeThVvrVrTlHYXd3L0KFBBOEL2BuJpLbo0GnPgX-cBZt3oCmc1pg2HNvu6kuh_yXcS1389j6L0Vv0V6H1ngMeK_khX3Ztv3GFbGdDUBJCO_ijC2WgfdayWUM?purpose=inline)
+
+**4. Counter allocation digital twin**
+
+Visually compare current counter operation with the recommended allocation before an operator approves it.
+
+[Custom AI & ML Solutions for Business Growth | BlueBloom](https://images.openai.com/static-rsc-4/iOscQ12SNn1vZmtBPQM_rl5EBrFoyKAB49zF53SY2VHfWJGnqNvtPfjgpJBiUNC6-5eDDDJAUAY-JJE5WLPbZ6tBZYfzFm_Seif7HT4B9vULR-GWH5wA6hasp9JUCO0AYfVvsxKhrKDn7hftTwWA1Xmzr_Fo8VQQ3rv5qqJ94c0?purpose=inline)
+
+**5. Predictive command centre**
+
+Show future queue conditions, waiting-time intervals, reliability and congestion warnings.
+
+## **4. My recommended development priority**
+
+Do not build every 3D feature immediately. Use this order:
+
+| Priority | Feature                                | Importance                       |
+| -------- | -------------------------------------- | -------------------------------- |
+| 1        | Premium design system and dashboard    | Essential                        |
+| 2        | Live command centre                    | Essential                        |
+| 3        | 3D digital twin                        | Signature feature                |
+| 4        | Queue heatmap and movement             | High                             |
+| 5        | Forecast and uncertainty visualization | High                             |
+| 6        | Counter allocation visualization       | High                             |
+| 7        | Research laboratory                    | Essential for research reporting |
+
+**My strongest recommendation:** make the 3D Digital Twin the signature experience, but keep the Live Command Centre as the primary working screen. The 3D view should be synchronized with real tracked people and counter states, not a beautiful but disconnected animation.
+
+One more important point: don't let Google AI Studio spend all its effort on appearance. Require it to complete the UI audit first, then implement the design system and screens, and only then integrate the 3D environment with the existing backend. This is how you get a genuinely impressive product rather than a futuristic-looking mock-up.

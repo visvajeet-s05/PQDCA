@@ -28,6 +28,15 @@ import {
   UncertaintyEngine,
 } from '../src/research/uncertaintyEngine.ts';
 import { validateQueueType } from '../src/utils/validators.ts';
+import { buildPdfReportDocument } from '../src/utils/pdfReportGenerator.ts';
+import {
+  clearHistoryStorage,
+  HISTORY_STORAGE_KEY,
+  loadHistoryFromStorage,
+  MAX_HISTORY_ENTRIES,
+  saveHistoryToStorage,
+  type StorageLike,
+} from '../src/utils/historyStorage.ts';
 
 let passed = 0;
 function test(name: string, fn: () => void) {
@@ -320,6 +329,126 @@ test('Full Experiment A-H suite runs deterministically without NaN values', () =
   assert.equal(report.experimentF_CounterAllocation.length, 4);
   assert.equal(report.experimentG_Robustness.length, 3);
   assert.equal(report.experimentH_Ablation.length, 4);
+});
+
+test('Partial operational CSV omits undefined properties and preserves defaults', () => {
+  const partial = parseOperationalCsv('activeCounters\n4');
+  assert.ok(partial);
+  assert.equal(partial?.activeCounters, 4);
+  assert.equal('historicalArrivalRatePerMin' in (partial ?? {}), false);
+  assert.equal('serviceRatePerCounterPerMin' in (partial ?? {}), false);
+});
+
+test('Structured PDF generator creates valid multi-row PDF binary output', () => {
+  const ops = DEFAULT_OPERATIONAL_INPUTS['College Office'];
+  const emptyDoc = buildPdfReportDocument({
+    appTitle: 'Smart Public Queue Traffic Analyzer',
+    exportedAtIso: '2026-12-05T16:25:00.000Z',
+    ops,
+    roiConfig: DEFAULT_ROI_CONFIG,
+    latestAnalysis: null,
+    history: [],
+  });
+  const emptyPdf = emptyDoc.output('arraybuffer');
+  assert.ok(emptyPdf.byteLength > 500);
+  const emptyHeader = new TextDecoder().decode(emptyPdf.slice(0, 5));
+  assert.equal(emptyHeader, '%PDF-');
+
+  const history = Array.from({ length: 30 }, (_, idx) => ({
+    id: String(idx + 1),
+    timestampIso: `2026-12-05T10:${String(idx).padStart(2, '0')}:00.000Z`,
+    sourceName: `camera_sample_${idx + 1}.jpg`,
+    mode: 'Image' as const,
+    queueType: 'College Office',
+    rawVisible: 12,
+    waitingCount: 9,
+    calibratedCount: 9.8,
+    intervalLow: 8,
+    intervalHigh: 12,
+    reliabilityScore: 0.84,
+    visibilityCondition: 'Clear',
+    waitTimeMin: 6.4,
+    policyTier: 'RECOMMEND',
+    decisionTitle: 'Activate +1 Additional Counter (2 -> 3)',
+    recommendedCounters: 3,
+    approved: idx % 2 === 0,
+    inferenceMs: 32.5,
+  }));
+
+  const fullDoc = buildPdfReportDocument({
+    appTitle: 'Smart Public Queue Traffic Analyzer',
+    exportedAtIso: '2026-12-05T16:25:00.000Z',
+    ops,
+    roiConfig: DEFAULT_ROI_CONFIG,
+    latestAnalysis: null,
+    history,
+  });
+  assert.ok(fullDoc.getNumberOfPages() >= 2);
+  const fullPdf = fullDoc.output('arraybuffer');
+  assert.ok(fullPdf.byteLength > emptyPdf.byteLength);
+});
+
+test('Session history localStorage persistence round-trips, validates, caps, and clears cleanly', () => {
+  const backing = new Map<string, string>();
+  const mockStorage: StorageLike = {
+    getItem: (k) => backing.get(k) ?? null,
+    setItem: (k, v) => {
+      backing.set(k, v);
+    },
+    removeItem: (k) => {
+      backing.delete(k);
+    },
+  };
+
+  const sampleEntry = {
+    id: 'obs-1',
+    timestampIso: '2026-12-05T16:25:00.000Z',
+    sourceName: 'queue_clip.mp4',
+    mode: 'Video' as const,
+    queueType: 'Hospital',
+    rawVisible: 14,
+    waitingCount: 11,
+    calibratedCount: 11.4,
+    intervalLow: 10,
+    intervalHigh: 13,
+    reliabilityScore: 0.89,
+    visibilityCondition: 'Clear',
+    waitTimeMin: 5.2,
+    policyTier: 'RECOMMEND',
+    decisionTitle: 'Open +1 Counter (3 -> 4)',
+    recommendedCounters: 4,
+    approved: true,
+    inferenceMs: 28.4,
+  };
+
+  assert.equal(saveHistoryToStorage([sampleEntry], mockStorage), true);
+  const loaded = loadHistoryFromStorage(mockStorage);
+  assert.equal(loaded.length, 1);
+  assert.deepEqual(loaded[0], sampleEntry);
+
+  // Corrupt JSON fallback
+  backing.set(HISTORY_STORAGE_KEY, '{bad-json');
+  assert.deepEqual(loadHistoryFromStorage(mockStorage), []);
+
+  // Partial invalid entry filtering
+  backing.set(
+    HISTORY_STORAGE_KEY,
+    JSON.stringify([sampleEntry, { id: 'broken', mode: 'Unknown' }])
+  );
+  const filtered = loadHistoryFromStorage(mockStorage);
+  assert.equal(filtered.length, 1);
+  assert.equal(filtered[0].id, 'obs-1');
+
+  // Entry cap enforcement
+  const many = Array.from({ length: MAX_HISTORY_ENTRIES + 25 }, (_, i) => ({
+    ...sampleEntry,
+    id: `obs-${i}`,
+  }));
+  saveHistoryToStorage(many, mockStorage);
+  assert.equal(loadHistoryFromStorage(mockStorage).length, MAX_HISTORY_ENTRIES);
+
+  clearHistoryStorage(mockStorage);
+  assert.deepEqual(loadHistoryFromStorage(mockStorage), []);
 });
 
 console.log(`\nAll ${passed} tests passed!`);

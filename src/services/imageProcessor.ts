@@ -1,5 +1,6 @@
+import type { CustomerRole } from '../../shared/operationalContract';
 import { ERROR_MESSAGES } from '../config/constants';
-import { ByteTracker } from '../core/byteTracker';
+import { ByteTracker, type Track } from '../core/byteTracker';
 import { DensityEstimator } from '../core/densityEstimator';
 import { HeatmapGenerator } from '../core/heatmapGenerator';
 import { PeopleDetector } from '../core/peopleDetector';
@@ -13,6 +14,7 @@ import {
   computeSceneDiagnostics,
   QueueStateEstimator,
   type QueueStateEstimate,
+  type SceneDiagnostics,
 } from '../core/queueStateEstimator';
 import { SocialDistancingAnalyzer } from '../core/socialDistancing';
 import {
@@ -37,6 +39,19 @@ import { formatMetrics } from '../utils/formatters';
 import { annotateQueueFrame } from '../utils/imageUtils';
 import { QueueAnalyzerService } from './queueAnalyzer';
 
+export interface TrackedEntitySnapshot {
+  trackId: number;
+  nx: number;
+  ny: number;
+  vx: number;
+  vy: number;
+  role: PersonRole | CustomerRole;
+  laneIndex: number;
+  score: number;
+  recoveredLowConf: boolean;
+  dwellSec?: number;
+}
+
 export interface AnalysisOutput {
   isVideo: boolean;
   annotatedImage: string | null;
@@ -51,6 +66,10 @@ export interface AnalysisOutput {
   decision: DecisionRecommendation | null;
   inferenceFps: number;
   avgInferenceMs: number;
+  frameDimensions?: { width: number; height: number };
+  trackedEntities?: TrackedEntitySnapshot[];
+  rawTracks?: Track[];
+  sceneDiagnostics?: SceneDiagnostics;
   frameSeries: Array<{
     frameIdx: number;
     rawVisible: number;
@@ -240,6 +259,21 @@ export class ImageProcessorService {
       );
     }
 
+    const trackedEntities: TrackedEntitySnapshot[] = tracks.map((t) => {
+      const m = roiSummary.members.find((item) => item.trackId === t.trackId);
+      return {
+        trackId: t.trackId,
+        nx: Math.max(0, Math.min(1, t.centroid[0] / Math.max(1, width))),
+        ny: Math.max(0, Math.min(1, t.centroid[1] / Math.max(1, height))),
+        vx: t.vx,
+        vy: t.vy,
+        role: m?.role ?? 'waiting',
+        laneIndex: m?.laneIndex ?? 0,
+        score: t.score,
+        recoveredLowConf: t.recoveredLowConf,
+      };
+    });
+
     return {
       isVideo: false,
       annotatedImage,
@@ -254,6 +288,10 @@ export class ImageProcessorService {
       decision,
       inferenceFps: Math.round((1000 / detResult.inferenceMs) * 10) / 10,
       avgInferenceMs: Math.round(detResult.inferenceMs * 10) / 10,
+      frameDimensions: { width, height },
+      trackedEntities,
+      rawTracks: tracks,
+      sceneDiagnostics,
       frameSeries: [
         {
           frameIdx: 0,

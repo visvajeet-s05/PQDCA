@@ -138,15 +138,34 @@ export function parseOperationalCsv(csvText: string): Partial<OperationalInputs>
     return Number.isFinite(v) && map[key] !== '' ? v : undefined;
   };
 
-  return {
-    queueType: map.queueType || undefined,
-    activeCounters: num('activeCounters'),
-    minCounters: num('minCounters'),
-    maxCounters: num('maxCounters'),
-    availableStaff: num('availableStaff'),
-    serviceRatePerCounterPerMin: num('serviceRatePerCounterPerMin'),
-    historicalArrivalRatePerMin: num('historicalArrivalRatePerMin') ?? null,
-    hourlyStaffCost: num('hourlyStaffCost'),
-    slaWaitThresholdMin: num('slaWaitThresholdMin'),
+  const result: Partial<OperationalInputs> = {};
+  if (map.queueType) result.queueType = map.queueType;
+
+  const assignNum = (
+    key:
+      | 'activeCounters'
+      | 'minCounters'
+      | 'maxCounters'
+      | 'availableStaff'
+      | 'serviceRatePerCounterPerMin'
+      | 'hourlyStaffCost'
+      | 'slaWaitThresholdMin'
+  ) => {
+    const val = num(key);
+    if (val !== undefined) result[key] = val;
   };
+
+  assignNum('activeCounters');
+  assignNum('minCounters');
+  assignNum('maxCounters');
+  assignNum('availableStaff');
+  assignNum('serviceRatePerCounterPerMin');
+  assignNum('hourlyStaffCost');
+  assignNum('slaWaitThresholdMin');
+
+  if ('historicalArrivalRatePerMin' in map) {
+    result.historicalArrivalRatePerMin = num('historicalArrivalRatePerMin') ?? null;
+  }
+
+  return Object.keys(result).length > 0 ? result : null;
 }

@@ -351,6 +351,23 @@ export class VideoProcessorService {
         inferenceTimesMs.reduce((a, b) => a + b, 0) /
         Math.max(1, inferenceTimesMs.length);
 
+      const trackedEntities = lastTracks.map((t) => {
+        const m = lastQueueState.roiSummary.members.find(
+          (item) => item.trackId === t.trackId
+        );
+        return {
+          trackId: t.trackId,
+          nx: Math.max(0, Math.min(1, t.centroid[0] / Math.max(1, width))),
+          ny: Math.max(0, Math.min(1, t.centroid[1] / Math.max(1, height))),
+          vx: t.vx,
+          vy: t.vy,
+          role: m?.role ?? ('waiting' as PersonRole),
+          laneIndex: m?.laneIndex ?? 0,
+          score: t.score,
+          recoveredLowConf: t.recoveredLowConf,
+        };
+      });
+
       return {
         isVideo: true,
         annotatedImage: lastAnnotated,
@@ -365,6 +382,10 @@ export class VideoProcessorService {
         decision,
         inferenceFps: Math.round((1000 / Math.max(0.1, avgInferenceMs)) * 10) / 10,
         avgInferenceMs: Math.round(avgInferenceMs * 10) / 10,
+        frameDimensions: { width, height },
+        trackedEntities,
+        rawTracks: lastTracks,
+        sceneDiagnostics: lastQueueState.sceneDiagnostics,
         frameSeries,
         error: null,
       };

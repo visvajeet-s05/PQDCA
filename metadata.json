@@ -1,5 +1,8 @@
 {
   "name": "Smart Public Queue Traffic Analyzer",
   "description": "AI-Powered Decision Assistant with Advanced Analytics for Queue Management",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

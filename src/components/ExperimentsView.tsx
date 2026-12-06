@@ -79,6 +79,7 @@ export const ExperimentsView: React.FC = () => {
           return;
         }
       }
+      await new Promise((r) => window.setTimeout(r, 20));
       const clientReport = runAllExperiments();
       setReport(clientReport);
     } catch (err) {

@@ -44,14 +44,33 @@ export const DatasetView: React.FC = () => {
     return { raw, split };
   }, [simSeed, simOcclusion, simSurge]);
 
+  const [uploadError, setUploadError] = useState<string | null>(null);
+
   const handleCsvUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setUploadError(null);
     const text = await file.text();
     const parsed = parseCustomQueueCsv(text);
+    if (parsed.length === 0) {
+      setUploadError(
+        `No valid CSV rows found in ${file.name}. Ensure header row matches the CSV template.`
+      );
+      e.target.value = '';
+      return;
+    }
     setCustomRecords(parsed);
     setQualityReport(validateCustomQueueDataset(parsed));
     setDatasetSourceLabel(`${file.name} (${parsed.length} rows)`);
+    e.target.value = '';
+  };
+
+  const resetSampleCsv = () => {
+    const parsed = parseCustomQueueCsv(SAMPLE_CUSTOM_CSV);
+    setCustomRecords(parsed);
+    setQualityReport(validateCustomQueueDataset(parsed));
+    setDatasetSourceLabel('Built-in schema demonstration sample (7 annotated records)');
+    setUploadError(null);
   };
 
   const downloadTemplate = () => {
@@ -74,7 +93,10 @@ export const DatasetView: React.FC = () => {
             custom CCTV queue CSV logs, plus deterministic controlled simulation trajectories.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <button type="button" className="btn-secondary" onClick={resetSampleCsv}>
+            Load Sample
+          </button>
           <button type="button" className="btn-secondary" onClick={downloadTemplate}>
             Download CSV Template
           </button>
@@ -89,6 +111,8 @@ export const DatasetView: React.FC = () => {
           </label>
         </div>
       </div>
+
+      {uploadError && <div className="notice-box err">{uploadError}</div>}
 
       {/* Custom Dataset Audit */}
       <div className="surface-card">

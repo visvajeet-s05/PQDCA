@@ -91,6 +91,11 @@ export const ForecastAllocationView: React.FC<ForecastAllocationViewProps> = ({
       })
     : null;
 
+  const [csvNotice, setCsvNotice] = React.useState<{
+    type: 'ok' | 'err';
+    text: string;
+  } | null>(null);
+
   const handleCsvImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (!f) return;
@@ -98,7 +103,31 @@ export const ForecastAllocationView: React.FC<ForecastAllocationViewProps> = ({
     const parsed = parseOperationalCsv(text);
     if (parsed) {
       onChangeOps({ ...ops, ...parsed });
+      setCsvNotice({
+        type: 'ok',
+        text: `Imported operational parameters from ${f.name}.`,
+      });
+    } else {
+      setCsvNotice({
+        type: 'err',
+        text: `Could not parse operational parameters from ${f.name}. Expected CSV headers such as queueType,activeCounters,serviceRatePerCounterPerMin.`,
+      });
     }
+    e.target.value = '';
+  };
+
+  const downloadOpsTemplate = () => {
+    const sample = [
+      'queueType,activeCounters,minCounters,maxCounters,availableStaff,serviceRatePerCounterPerMin,historicalArrivalRatePerMin,hourlyStaffCost,slaWaitThresholdMin',
+      `${ops.queueType},${ops.activeCounters},${ops.minCounters},${ops.maxCounters},${ops.availableStaff},${ops.serviceRatePerCounterPerMin},${ops.historicalArrivalRatePerMin ?? ''},${ops.hourlyStaffCost},${ops.slaWaitThresholdMin}`,
+    ].join('\n');
+    const blob = new Blob([sample], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'operational_config_template.csv';
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -111,16 +140,25 @@ export const ForecastAllocationView: React.FC<ForecastAllocationViewProps> = ({
             uncertainty-aware counter optimization J(x) = αW(x) + βC(x) + γR(x).
           </p>
         </div>
-        <label className="btn-secondary" style={{ display: 'inline-flex', alignItems: 'center' }}>
-          Import Operational CSV
-          <input
-            type="file"
-            accept=".csv"
-            style={{ display: 'none' }}
-            onChange={handleCsvImport}
-          />
-        </label>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="btn-secondary" onClick={downloadOpsTemplate}>
+            CSV Template
+          </button>
+          <label className="btn-secondary" style={{ display: 'inline-flex', alignItems: 'center' }}>
+            Import Operational CSV
+            <input
+              type="file"
+              accept=".csv"
+              style={{ display: 'none' }}
+              onChange={handleCsvImport}
+            />
+          </label>
+        </div>
       </div>
+
+      {csvNotice && (
+        <div className={`notice-box ${csvNotice.type}`}>{csvNotice.text}</div>
+      )}
 
       {!validation.valid && (
         <div className="notice-box err">

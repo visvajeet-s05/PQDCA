@@ -1,10 +1,14 @@
 import React from 'react';
+import type { QueueROIConfig } from '../core/queueRoi';
+import type { OperationalInputs } from '../research/operationalConfig';
+import type { AnalysisOutput } from '../services/imageProcessor';
+import { downloadStructuredPdfReport } from '../utils/pdfReportGenerator';
 
 export interface SessionHistoryEntry {
   id: string;
   timestampIso: string;
   sourceName: string;
-  mode: 'Image' | 'Video' | 'Live Camera';
+  mode: 'Image' | 'Video' | 'Live Camera' | 'Workspace Stream';
   queueType: string;
   rawVisible: number;
   waitingCount: number;
@@ -24,14 +28,55 @@ export interface SessionHistoryEntry {
 interface HistoryViewProps {
   entries: SessionHistoryEntry[];
   onClearHistory: () => void;
+  appTitle: string;
+  ops: OperationalInputs;
+  roiConfig: QueueROIConfig;
+  latestAnalysis: AnalysisOutput | null;
 }
 
 export const HistoryView: React.FC<HistoryViewProps> = ({
   entries,
   onClearHistory,
+  appTitle,
+  ops,
+  roiConfig,
+  latestAnalysis,
 }) => {
+  const hasExportableData = entries.length > 0 || latestAnalysis !== null;
+
+  const exportPdf = () => {
+    downloadStructuredPdfReport({
+      appTitle,
+      exportedAtIso: new Date().toISOString(),
+      ops,
+      roiConfig,
+      latestAnalysis,
+      history: entries,
+    });
+  };
+
   const exportJson = () => {
-    const blob = new Blob([JSON.stringify(entries, null, 2)], {
+    const payload = {
+      exportedAtIso: new Date().toISOString(),
+      framework: 'Smart-PQTADA 2.0',
+      operationalConfig: ops,
+      roiConfig,
+      latestAnalysis: latestAnalysis
+        ? {
+            isVideo: latestAnalysis.isVideo,
+            queueState: latestAnalysis.queueState,
+            uncertainty: latestAnalysis.uncertainty,
+            queueingMM1: latestAnalysis.queueingMM1,
+            queueingMMc: latestAnalysis.queueingMMc,
+            congestionForecast: latestAnalysis.congestionForecast,
+            decision: latestAnalysis.decision,
+            inferenceFps: latestAnalysis.inferenceFps,
+            avgInferenceMs: latestAnalysis.avgInferenceMs,
+          }
+        : null,
+      sessionHistory: entries,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
     });
     const url = URL.createObjectURL(blob);
@@ -98,6 +143,8 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
     const lines = [
       '# Smart-PQTADA 2.0 Session Audit Report',
       '',
+      `Exported: ${new Date().toISOString()}`,
+      `Facility: ${ops.queueType} | Active Counters: ${ops.activeCounters}/${ops.maxCounters} | SLA: <= ${ops.slaWaitThresholdMin} min`,
       `Total Observations: ${entries.length}`,
       '',
       '| Time | Source | Mode | Queue | Calibrated [Low,High] | Wait (min) | Reliability | Policy | Decision |',
@@ -122,8 +169,8 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
         <div>
           <h1>Session History &amp; Audit Reports</h1>
           <p>
-            Chronological log of all analyzed images, videos, and live camera snapshots
-            recorded during this session.
+            Chronological log of all analyzed images, videos, and captured live camera
+            snapshots recorded during this session.
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -139,17 +186,24 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
             type="button"
             className="btn-secondary"
             onClick={exportMarkdown}
-            disabled={entries.length === 0}
+            disabled={!hasExportableData}
           >
             Export Markdown
           </button>
           <button
             type="button"
-            className="btn-primary"
+            className="btn-secondary"
             onClick={exportJson}
-            disabled={entries.length === 0}
+            disabled={!hasExportableData}
           >
             Export JSON
+          </button>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={exportPdf}
+          >
+            Export PDF
           </button>
           {entries.length > 0 && (
             <button type="button" className="btn-secondary" onClick={onClearHistory}>
@@ -163,8 +217,9 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
         <div className="section-title">Observation &amp; Decision Audit Log</div>
         {entries.length === 0 ? (
           <div className="notice-box">
-            No observations recorded yet. Analyze an image, video, or live camera feed to populate
-            session history.
+            No observations recorded yet. Analyze an image, video, or capture a live camera
+            snapshot to populate session history. You can still export the current facility
+            configuration as a structured PDF above.
           </div>
         ) : (
           <div className="data-table-wrap">
