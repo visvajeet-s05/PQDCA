@@ -1,0 +1,1175 @@
+I have reviewed the uploaded document containing our previous Smart-PQTADA research improvement strategy. I will use it as the foundation for the new development prompt.
+
+One important clarification: The uploaded attachment is the previous research-strategy text, not the actual downloaded project ZIP or Python source code. Therefore, I can prepare a detailed implementation prompt, but the coding agent must first inspect your actual project folder before deciding what to retain, replace or rebuild.
+
+Our objective is not to create another basic queue-monitoring application.
+
+We want to transform the existing Smart-PQTADA into a research-oriented, experimentally validated, predictive and uncertainty-aware queue management system, while preserving useful existing functionality.
+1. Final development direction
+Target project
+Smart-PQTADA 2.0
+An Uncertainty-Aware Vision-Based Framework for Predictive Queue State Estimation and Adaptive Service Allocation
+
+
+
+
+
+
+
+
+apexcura.com
+
+
+The five main research objectives
+1. Accurate visual queue-state estimation.
+2. Uncertainty-aware crowd and queue counting.
+3. Predictive waiting-time and congestion estimation.
+4. Cost-constrained adaptive service-counter allocation.
+5. Confidence-aware decision recommendations.
+
+The central research contribution must be the connection between imperfect visual observations, uncertainty-propagated queue predictions and operational decisions.
+
+We should not claim that the individual technologies are novel. The research contribution must be demonstrated through a specific method and comparative experiments.
+2. Research-backed decisions before implementation
+I checked additional research relevant to the proposed framework. There are some important papers the development team must account for before claiming novelty.
+Research	What it means for our development
+Real-time Queue Tracking Method for Waiting Time Estimation (2022)	Queue tracking and visual waiting-time estimation already exist.  IEEE Xplore
+A Comparison of Machine Learning Methods for Queue Length Detection (2024)	Queue-length estimation from video is already researched.  DergiPark
+Domain-Agnostic Crowd Counting via Uncertainty-Guided Style Diversity Augmentation (2024)	Uncertainty-guided crowd counting and cross-domain robustness are existing research directions.  DOI
+Waiting Time Prediction with Invisible Customers (2025)	Partial customer visibility and its effect on waiting-time prediction have already been studied.  pubsonline.informs.org
+Universally Optimal Staffing of Erlang-A Queues Facing Uncertain Arrival Rates (2024)	Uncertain arrival rates and staffing optimization are established topics.  ScienceDirect
+Non-exchangeable Multi-step Conformal Prediction (2024)	Prediction intervals for multi-step forecasting need appropriate time-series calibration.  Springer
+
+My important research decision: We should not try to claim novelty for combining YOLO, ByteTrack, LSTM and a dashboard. Instead, the coding agent must investigate whether a measurable, uncertainty-propagation-based method connecting visual queue observations to service-system decisions can provide a meaningful improvement.
+
+Another critical decision concerns datasets:
+- ShanghaiTech, UCF-QNRF and NWPU-Crowd are suitable for crowd-counting experiments.
+- MOT17 and MOT20 are useful for tracking evaluation.
+- These datasets do not provide the actual service completion and individual waiting-time labels required to validate our queue-management research.
+- A separate, properly annotated queue dataset is essential.
+The UCF-QNRF dataset documentation and recent crowd-density surveys support the need for diverse evaluation scenes. 
+
+Center for Research in Computer Vision+1
+
+
+3. The master development prompt
+The following is the main prompt I recommend using with Google AI Studio or another coding agent that has access to your downloaded project folder.
+
+It is designed to force the agent to work like a research engineer, software architect, computer-vision developer and experimental researcher.
+
+How to use it:
+1. Open Google AI Studio.
+2. Provide the downloaded Smart-PQTADA project folder or its extracted source files to the coding environment.
+3. Give the agent the complete prompt below.
+4. Require it to audit the project before modifying any files.
+5. Let it work in stages, checking and testing each stage.
+MASTER DEVELOPMENT PROMPT – SMART-PQTADA 2.0
+Complete Existing Project Audit, Research Enhancement, Advanced AI Implementation, Validation and Publication Preparation
+ROLE AND EXPECTATIONS
+Act as a senior research scientist, computer vision engineer, machine-learning researcher, queueing-theory specialist, software architect, full-stack developer and scientific publication reviewer.
+
+You are responsible for transforming my existing downloaded project, Smart-PQTADA – Smart Public Queue Traffic Analyzer, into a technically advanced, research-oriented, experimentally validated intelligent queue management system.
+
+This is an existing project. Do not treat it as a completely new project.
+
+You must first understand the entire existing codebase, identify what is already implemented, understand how each feature works, inspect the algorithms, datasets, dependencies and user interface, and then systematically improve the project.
+
+Do not blindly replace existing code.
+
+Do not simply create a new dashboard with additional features.
+
+Do not add technologies merely to make the project look advanced.
+
+Every modification must have a technical reason, a research justification, an implementation plan and a measurable validation procedure.
+
+The ultimate objective is to develop a reliable, reproducible, technically defensible M.Tech-level research implementation with potential for peer-reviewed publication.
+
+PART 1 – PROJECT IDENTITY AND RESEARCH DIRECTION
+Existing project
+Smart-PQTADA – Smart Public Queue Traffic Analyzer.
+Final proposed research title
+An Uncertainty-Aware Vision-Based Framework for Predictive Queue State Estimation and Adaptive Service Allocation.
+Central research idea
+Develop an intelligent computer vision-based system that observes people in service queues, estimates the actual queue state, quantifies uncertainty caused by incomplete visibility and tracking errors, predicts future queue conditions and waiting times, and recommends appropriate service-counter allocation decisions.
+
+The project must move beyond traditional crowd counting and basic congestion alerts.
+
+It should answer:
+1. How many people are actually waiting?
+2. How reliable is the estimated queue count?
+3. How quickly are customers entering and leaving the queue?
+4. How long will customers approximately wait?
+5. How will queue conditions change over the next 5, 15 and 30 minutes?
+6. When will congestion become critical?
+7. Should additional service counters be activated?
+8. How reliable is the recommendation?
+9. What evidence supports the recommended action?
+10. When should the system avoid making a recommendation?
+Main research contribution
+Develop and experimentally evaluate an integrated framework connecting:
+- Visual queue-state estimation.
+- Observation uncertainty estimation.
+- Temporal queue-state prediction.
+- Waiting-time prediction.
+- Predictive congestion analysis.
+- Cost-constrained adaptive service allocation.
+- Confidence-aware decision support.
+The research contribution must be demonstrated through comparative experiments, ablation studies and appropriate statistical analysis.
+
+Do not claim that these individual components are new by themselves.
+
+PART 2 – PHASE 1: COMPLETE EXISTING PROJECT FORENSIC AUDIT
+THIS PHASE IS MANDATORY.
+
+Before writing or changing any code, inspect the entire downloaded project.
+2.1 Inspect the complete repository
+Examine:
+- Every Python file.
+- Every JavaScript or TypeScript file, if present.
+- HTML, CSS and frontend components.
+- Configuration files.
+- Requirements and dependency files.
+- Existing ML models.
+- Model weights.
+- Dataset files and adapters.
+- Image-processing modules.
+- Video-processing modules.
+- Prediction modules.
+- Analytics modules.
+- Dashboard components.
+- Backend APIs.
+- Database implementation.
+- Documentation.
+- Existing tests.
+- Deployment configuration.
+Identify the application's actual entry point and execution flow.
+2.2 Create an implementation inventory
+For every feature, classify it as:
+- FULLY IMPLEMENTED AND VERIFIED.
+- IMPLEMENTED BUT NEEDS IMPROVEMENT.
+- PARTIALLY IMPLEMENTED.
+- PLACEHOLDER OR MOCK IMPLEMENTATION.
+- NOT IMPLEMENTED.
+- BROKEN OR UNVERIFIED.
+Do not mark a feature complete simply because a button or dashboard card exists.
+
+Verify that the feature actually performs its advertised operation.
+2.3 Examine the original algorithms
+Determine whether the existing implementation genuinely uses:
+- HOG.
+- SVM.
+- OpenCV.
+- Human detection.
+- Crowd counting.
+- Density estimation.
+- Social-distance calculation.
+- Person tracking.
+- Queue flow analysis.
+- Peak-time prediction.
+- Alert generation.
+Identify the precise algorithm, model version, input format, output format and limitations.
+2.4 Examine existing datasets
+Identify:
+- Dataset names.
+- Dataset sources.
+- Number of samples.
+- Annotation formats.
+- Training and testing splits.
+- Missing data.
+- Duplicate samples.
+- Data leakage.
+- Class imbalance.
+- Preprocessing methods.
+- Label quality.
+Do not invent dataset availability.
+2.5 Baseline evaluation
+Before improving the project, execute the original system and measure its existing performance wherever possible.
+
+Record:
+- Person detection precision and recall.
+- Counting MAE and RMSE.
+- Tracking performance.
+- Processing speed.
+- Memory usage.
+- Waiting-time prediction error, if implemented.
+- Existing application execution time.
+If a metric cannot be measured because the required ground truth is missing, explicitly report that limitation.
+Required Phase 1 deliverables
+Create:
+1. PROJECT_FORENSIC_AUDIT.md
+2. EXISTING_FEATURE_INVENTORY.md
+3. CURRENT_ARCHITECTURE.md
+4. BASELINE_EXPERIMENTS.md
+5. TECHNICAL_GAP_ANALYSIS.md
+6. IMPLEMENTATION_ROADMAP.md
+Do not proceed with major architectural changes until this audit is completed.
+
+PART 3 – PHASE 2: LITERATURE REVIEW AND RESEARCH GAP
+Conduct a detailed literature investigation covering 2021–2026.
+
+Investigate research related to:
+1. Crowd counting.
+2. Person detection.
+3. Multi-object tracking.
+4. Queue-length estimation.
+5. Computer vision-based waiting-time prediction.
+6. Partial visibility and occlusion.
+7. Uncertainty quantification.
+8. Domain adaptation.
+9. Time-series forecasting.
+10. Queueing theory.
+11. Service-counter allocation.
+12. Stochastic staffing optimization.
+13. Conformal prediction.
+14. Explainable AI and confidence-aware decisions.
+Important papers and research directions to examine
+- P2PNet (ICCV 2021).
+- ByteTrack (ECCV 2022).
+- Real-time Queue Tracking Method for Waiting Time Estimation (2022).
+- Domain-Adaptive Crowd Counting via High-Quality Image Translation and Density Reconstruction (2023).
+- Domain-Agnostic Crowd Counting via Uncertainty-Guided Style Diversity Augmentation (ACM MM 2024).
+- A Comparison of Machine Learning Methods for Queue Length Detection (2024).
+- Waiting Time Prediction with Invisible Customers (published 2025).
+- Recent research on non-exchangeable conformal prediction for multistep time-series forecasting.
+- Recent queue staffing and adaptive service allocation research.
+Verify the bibliographic details and publication status using reliable academic sources.
+
+Prioritize:
+- IEEE Xplore.
+- ACM Digital Library.
+- Springer.
+- Elsevier.
+- Nature.
+- PubMed, where relevant.
+- Official conference proceedings.
+- Reputable preprint repositories, clearly identified as preprints.
+Literature survey deliverables
+Create:
+- LITERATURE_REVIEW_2021_2026.md
+- RESEARCH_GAP_ANALYSIS.md
+- EXISTING_METHOD_COMPARISON.md
+- NOVELTY_JUSTIFICATION.md
+- REFERENCE_BIBLIOGRAPHY.md
+For every paper, record its methodology, dataset, metrics, contribution and limitations.
+Novelty validation requirement
+Do not write statements such as:
+- First-ever system.
+- Completely new algorithm.
+- No existing research.
+- 100% novel approach.
+Instead, identify the exact methodological difference between our proposed approach and relevant previous work.
+
+If the proposed novelty is already covered by existing research, refine the research question.
+
+The final research gap must be evidence-based.
+
+PART 4 – PHASE 3: ADVANCED COMPUTER VISION ENGINE
+Replace the limitations of basic HOG + SVM detection with a properly evaluated modern detection and tracking pipeline.
+4.1 Person detection
+Evaluate appropriate YOLO models and select the model based on:
+- Detection accuracy.
+- Inference speed.
+- Memory requirements.
+- Hardware compatibility.
+- Performance under occlusion.
+- Performance under different lighting conditions.
+Use person-class detection.
+
+Implement:
+- Bounding boxes.
+- Detection confidence.
+- Class labels.
+- Frame processing.
+- Region-of-interest filtering.
+- Detection result storage.
+Do not automatically select the largest model.
+4.2 Multi-object tracking
+Integrate and evaluate ByteTrack or an appropriate alternative.
+
+Implement:
+- Persistent tracking IDs.
+- Track initialization.
+- Track updates.
+- Track termination.
+- Occlusion handling.
+- Lost-track recovery.
+- Entry and exit event detection.
+- Duplicate counting prevention.
+Evaluate tracking with suitable metrics such as IDF1, HOTA and MOTA, wherever the necessary ground truth exists.
+4.3 Queue-region identification
+Create a configurable region-of-interest system.
+
+Allow administrators to define:
+- Queue entrance.
+- Waiting area.
+- Service-counter area.
+- Exit region.
+- Multiple queue lanes.
+Implement point-in-region and line-crossing analysis.
+
+Do not assume every person visible in a camera image is waiting in a queue.
+
+Distinguish:
+- People waiting.
+- People being served.
+- People walking through.
+- People outside the service area.
+4.4 Queue-state estimation
+Develop a queue-state estimation module using:
+- Detection results.
+- Tracking information.
+- Queue-region membership.
+- Entry and exit events.
+- Temporal consistency.
+Outputs must include:
+- Current queue count.
+- Queue length.
+- Queue density.
+- Queue movement rate.
+- Arrival rate.
+- Service completion rate, when observable.
+- Occlusion level.
+- Observation quality.
+The system must avoid double-counting the same individual across video frames.
+4.5 Crowd density estimation
+Evaluate whether detection-based counting is sufficient for the selected environment.
+
+If it is insufficient, investigate density-estimation models such as CSRNet or appropriate modern alternatives.
+
+Do not combine multiple models unnecessarily.
+
+Provide a justified model selection.
+
+PART 5 – PHASE 4: UNCERTAINTY-AWARE QUEUE ESTIMATION
+THIS IS ONE OF THE MAIN RESEARCH MODULES.
+
+Develop a system that understands the reliability of its queue observations.
+5.1 Sources of uncertainty
+Account for:
+- Person overlap.
+- Partial visibility.
+- Missed detections.
+- False detections.
+- Tracking ID switches.
+- Camera perspective.
+- Poor lighting.
+- Motion blur.
+- Unseen regions.
+- Camera movement.
+- Out-of-distribution conditions.
+5.2 Uncertainty estimation
+Investigate appropriate approaches:
+- Detection confidence calibration.
+- Ensemble-based uncertainty.
+- Predictive uncertainty estimation.
+- Bootstrap-based uncertainty.
+- Occlusion-aware counting.
+- Conformal prediction for downstream count or forecasting intervals.
+Choose a method supported by experiments.
+
+Do not treat raw YOLO confidence as a calibrated probability that the final queue count is correct.
+5.3 Required outputs
+Example only:
+
+Estimated queue count: 35.
+
+Estimated interval: 32–38.
+
+Visibility condition: Moderate occlusion.
+
+Observation reliability: Calibrated according to validation results.
+
+The actual values must come from model predictions, not hardcoded demonstrations.
+5.4 Validation
+Evaluate:
+- Count MAE.
+- Count RMSE.
+- Bias.
+- Prediction interval coverage.
+- Interval width.
+- Calibration error.
+- Error under occlusion.
+- Error under changing camera conditions.
+Test different uncertainty levels and establish whether unreliable observations are correctly identified.
+
+Create:
+
+UNCERTAINTY_ENGINE_REPORT.md
+
+PART 6 – PHASE 5: HYBRID QUEUE PREDICTION ENGINE
+Develop a hybrid forecasting engine combining visual observations, operational information and queueing theory.
+6.1 Required inputs
+Visual inputs:
+- Current queue count.
+- Queue movement.
+- Arrival events.
+- Exit events.
+- Queue density.
+- Tracking information.
+- Observation uncertainty.
+Operational inputs:
+- Number of active counters.
+- Historical service times.
+- Service completion rate.
+- Customer arrival rate.
+- Operating hours.
+- Counter availability.
+- Historical queue conditions.
+Do not invent operational information when it is unavailable.
+
+Provide an explicit data-entry or CSV-import interface for missing operational information.
+6.2 Queueing-theory foundation
+Implement suitable queueing baselines.
+
+Investigate:
+- M/M/1.
+- M/M/c.
+- Time-varying queue models.
+- Appropriate simulation-based queue models.
+Check the assumptions before selecting each model.
+
+For a simple single-queue approximation:
+
+Wq ≈ Q / μtotal
+
+where Q is the number of customers ahead and μtotal is the combined service capacity.
+
+Clearly distinguish queue waiting time from total time in the service system.
+
+Account for service-time variability, arrivals during waiting, queue discipline and multiple service counters.
+6.3 Machine-learning prediction models
+Implement and compare:
+- Historical-average baseline.
+- Linear regression.
+- Random Forest.
+- XGBoost.
+- LSTM or another suitable temporal model.
+- Proposed hybrid model.
+Use chronological training, validation and testing splits.
+
+Avoid random splitting of temporally dependent observations.
+6.4 Prediction horizons
+Implement:
+- 5-minute predictions.
+- 15-minute predictions.
+- 30-minute predictions.
+Outputs:
+- Predicted queue count.
+- Predicted waiting time.
+- Expected arrival rate.
+- Expected service rate.
+- Future congestion condition.
+- Prediction intervals.
+Use prediction intervals that are calibrated appropriately for temporal data.
+
+Do not assume ordinary split conformal prediction automatically guarantees valid coverage under arbitrary time-series distribution shifts.
+6.5 Prediction evaluation
+Use:
+- MAE.
+- RMSE.
+- MAPE only where mathematically appropriate.
+- Pinball loss.
+- Interval coverage.
+- Mean interval width.
+- Winkler score or another suitable interval score.
+Create separate reports for each prediction horizon.
+
+Create:
+
+QUEUE_PREDICTION_REPORT.md
+
+PART 7 – PHASE 6: FUTURE CONGESTION FORECASTING
+Develop a temporal queue-state forecasting module.
+
+Use queue dynamics:
+
+Q(t+1) = max(0, Q(t) + A(t) - S(t))
+
+where:
+
+Q(t) = queue population.
+
+A(t) = arrivals.
+
+S(t) = completed services.
+
+Extend this with appropriate models for time-varying arrivals, service capacity and multiple counters.
+
+Implement congestion categories:
+- Normal.
+- Moderate.
+- High.
+- Critical.
+The thresholds must be configurable and justified by service capacity and operational requirements.
+
+The system must provide:
+- Current congestion.
+- Predicted congestion.
+- Time until potential congestion.
+- Expected queue growth.
+- Forecast uncertainty.
+- Early warning alerts.
+Do not generate forecasts from isolated images without temporal information.
+
+PART 8 – PHASE 7: ADAPTIVE SERVICE-COUNTER ALLOCATION
+THIS IS THE DECISION-MAKING MODULE.
+
+Develop a constrained optimization system.
+
+The objective is to reduce customer waiting time while considering operational costs and available resources.
+
+A general objective:
+
+Minimize:
+
+J(x) = αW(x) + βC(x) + γR(x)
+
+where:
+
+W(x) = Expected customer waiting time.
+
+C(x) = Additional operating cost.
+
+R(x) = Congestion or service-level risk.
+
+x = Counter allocation decision.
+
+α, β and γ = Configurable objective weights.
+8.1 Constraints
+Include:
+- Available staff.
+- Maximum number of counters.
+- Counter availability.
+- Operating hours.
+- Staff allocation constraints.
+- Service capacity.
+- Minimum staffing requirements.
+- Operational feasibility.
+8.2 Decision methods
+Compare:
+1. Fixed-counter baseline.
+2. Rule-based allocation.
+3. Queueing-theory-based allocation.
+4. Optimization-based allocation.
+Use OR-Tools, SciPy or another suitable optimization framework.
+8.3 Recommendation examples
+The system should be able to produce recommendations such as:
+- Maintain current counter allocation.
+- Activate one additional counter.
+- Reassign an available staff member.
+- Monitor the queue because congestion is likely to increase.
+- Do not recommend a counter change because the observation is unreliable.
+These must be computed from actual system inputs.
+8.4 Expected impact
+Estimate the expected impact of each action:
+- Waiting-time reduction.
+- Queue-length reduction.
+- Staffing cost.
+- Counter utilization.
+- Congestion risk.
+Clearly distinguish simulated estimated effects from experimentally observed effects.
+
+Do not automatically execute real staffing decisions.
+
+Require administrator approval.
+
+Create:
+
+ADAPTIVE_ALLOCATION_REPORT.md
+
+PART 9 – PHASE 8: UNCERTAINTY-AWARE DECISION SUPPORT
+Connect the uncertainty engine to the prediction and optimization modules.
+
+A recommendation must not depend solely on the predicted average queue size.
+
+The decision engine must consider:
+- Observation reliability.
+- Prediction interval.
+- Model validation status.
+- Queue condition.
+- Operational constraints.
+- Cost of additional staffing.
+- Risk of underestimating congestion.
+Develop a decision policy that can:
+1. Recommend an action when evidence is sufficiently reliable.
+2. Provide a cautious recommendation when uncertainty is moderate.
+3. Abstain when the observation or prediction is unreliable.
+4. Request human verification when required.
+Explain every recommendation.
+
+Example:
+
+"An additional counter is recommended because the predicted queue exceeds the configured service threshold. However, the recommendation has reduced reliability due to partial occlusion."
+
+The actual explanation must be derived from the real prediction and decision results.
+
+Create:
+
+DECISION_RELIABILITY_REPORT.md
+
+PART 10 – PHASE 9: DATASETS AND DATA MANAGEMENT
+Investigate and use suitable datasets.
+Crowd counting
+- ShanghaiTech.
+- UCF-QNRF.
+- NWPU-Crowd.
+- JHU-Crowd++.
+- UCSD, where suitable.
+Person tracking
+- MOT17.
+- MOT20.
+- Other appropriate pedestrian tracking datasets.
+Queue-specific evaluation
+Build a custom queue dataset using:
+- Authorized real-world videos.
+- Controlled queue simulations.
+- Properly annotated entry and exit events.
+- Queue-region information.
+- Tracking IDs.
+- Actual service start and completion times.
+Required annotations
+Each queue recording should ideally provide:
+- Timestamp.
+- Camera ID.
+- Person tracking ID.
+- Queue entry time.
+- Queue exit time.
+- Service start time.
+- Service completion time.
+- Counter ID.
+- Queue-region membership.
+- Occlusion or visibility annotation.
+- Active-counter information.
+Dataset quality requirements
+Implement:
+- Dataset validation.
+- Duplicate detection.
+- Missing-label detection.
+- Annotation consistency checks.
+- Chronological splitting.
+- Leakage prevention.
+- Dataset documentation.
+Do not claim that a crowd-counting dataset validates individual customer waiting-time prediction.
+
+Do not fabricate ground-truth labels.
+Privacy
+Use authorized video data only.
+
+Avoid face recognition and unnecessary biometric identification.
+
+Prefer temporary anonymous tracking IDs.
+
+Implement configurable video retention and secure storage.
+
+PART 11 – PHASE 10: EXPERIMENTAL VALIDATION
+A research project must prove that the proposed method works.
+
+Implement the following experiments.
+Experiment A – Person detection
+Compare the original HOG + SVM baseline with the selected modern detector.
+
+Metrics:
+- Precision.
+- Recall.
+- mAP.
+- FPS.
+- Latency.
+Experiment B – Queue estimation
+Compare:
+- Basic detection counting.
+- Detection + tracking.
+- Proposed queue-state estimation.
+Metrics:
+- MAE.
+- RMSE.
+- Count bias.
+- Entry/exit event accuracy.
+Experiment C – Uncertainty estimation
+Compare:
+- Uncalibrated confidence.
+- Calibrated uncertainty method.
+- Proposed uncertainty-aware estimation.
+Metrics:
+- Calibration error.
+- Interval coverage.
+- Interval width.
+- Reliability under occlusion.
+Experiment D – Waiting-time prediction
+Compare:
+- Queueing theory.
+- Linear regression.
+- Random Forest.
+- XGBoost.
+- LSTM.
+- Proposed hybrid model.
+Metrics:
+- MAE.
+- RMSE.
+- Pinball loss.
+- Interval coverage.
+Experiment E – Congestion forecasting
+Test 5, 15 and 30-minute horizons.
+
+Compare actual future queue conditions with predictions.
+Experiment F – Counter allocation
+Compare:
+- Fixed staffing.
+- Rule-based staffing.
+- Proposed optimized staffing.
+Metrics:
+- Average waiting time.
+- 90th-percentile waiting time.
+- Staff cost.
+- Queue overflow.
+- Service utilization.
+Experiment G – Robustness
+Evaluate under:
+- High occlusion.
+- Low lighting.
+- Camera-angle changes.
+- Different crowd densities.
+- Sudden arrival increases.
+- Different queue configurations.
+Experiment H – Ablation study
+Remove individual proposed components:
+- Without uncertainty propagation.
+- Without tracking.
+- Without queueing-theory features.
+- Without temporal prediction.
+- Without adaptive optimization.
+- Full proposed system.
+Measure the difference.
+Statistical validation
+Where applicable:
+- Use repeated experimental runs.
+- Report mean and standard deviation.
+- Calculate confidence intervals.
+- Use appropriate paired statistical tests.
+- Report effect sizes.
+- Explain limitations.
+Never fabricate results.
+
+If the proposed model performs worse than a baseline, report it honestly and investigate why.
+
+PART 12 – PHASE 11: COMPLETE APPLICATION DEVELOPMENT
+Preserve the useful functionality of the original Smart-PQTADA application.
+
+Improve the architecture without unnecessarily destroying the existing interface.
+Required dashboard modules
+1. Main overview dashboard.
+2. Image upload analysis.
+3. Video upload analysis.
+4. Live-camera interface, where supported.
+5. Person detection visualization.
+6. Multi-object tracking visualization.
+7. Queue-region configuration.
+8. Queue-state estimation.
+9. Crowd-density heatmap.
+10. Uncertainty visualization.
+11. Waiting-time prediction.
+12. Future congestion forecast.
+13. Counter-allocation recommendations.
+14. Confidence-aware alerts.
+15. Historical analytics.
+16. Experiment results.
+17. Model configuration.
+18. Dataset management.
+19. System monitoring.
+20. Exportable reports.
+Dashboard requirements
+Show:
+- Current queue count.
+- Queue density.
+- Current queue movement.
+- Estimated waiting time.
+- Prediction intervals.
+- Future queue size.
+- Congestion level.
+- Active service counters.
+- Recommended action.
+- Recommendation confidence.
+- Model status.
+Use clear charts, meaningful visualizations and readable labels.
+
+Do not show random or hardcoded numbers.
+
+Every dashboard metric must come from an actual backend result or be clearly marked as illustrative/demo data.
+User experience
+The interface should be:
+- Professional.
+- Modern.
+- Responsive.
+- Easy to understand.
+- Suitable for academic demonstrations.
+- Suitable for administrators.
+- Consistent across pages.
+Avoid unnecessary animations and decorative elements that reduce usability.
+
+PART 13 – PHASE 12: SOFTWARE ARCHITECTURE
+Use a modular architecture.
+
+Recommended separation:
+
+Frontend
+- Dashboard.
+- Video upload.
+- Analytics.
+- Configuration.
+- Results.
+Backend
+- API layer.
+- Authentication if required.
+- Input validation.
+- Processing orchestration.
+- Database access.
+Computer vision
+- Detection.
+- Tracking.
+- Queue-region analysis.
+- Queue-state estimation.
+Research engine
+- Uncertainty estimation.
+- Queueing theory.
+- Waiting-time prediction.
+- Congestion forecasting.
+- Optimization.
+Data layer
+- Video metadata.
+- Queue observations.
+- Service records.
+- Predictions.
+- Experiment results.
+Suggested technology choices:
+- Python.
+- OpenCV.
+- YOLO.
+- ByteTrack.
+- FastAPI.
+- XGBoost.
+- Appropriate temporal forecasting models.
+- SciPy or OR-Tools.
+- PostgreSQL or SQLite depending on deployment needs.
+- Gradio or the existing frontend framework.
+These are recommended technologies, not mandatory replacements. Retain suitable existing technologies after the audit.
+Engineering requirements
+- Modular source code.
+- Clear naming.
+- Type hints where appropriate.
+- Error handling.
+- Logging.
+- Input validation.
+- Unit tests.
+- Integration tests.
+- API tests.
+- Reproducible configuration.
+- Model version tracking.
+- Dependency management.
+- Documentation.
+Avoid monolithic application files.
+
+Avoid duplicated logic.
+
+Avoid hidden global state.
+
+PART 14 – PHASE 13: TESTING AND QUALITY ASSURANCE
+Run tests after every major module.
+
+Required testing:
+1. Unit testing.
+2. Integration testing.
+3. Backend testing.
+4. Frontend testing.
+5. Video-processing testing.
+6. Dataset validation testing.
+7. Model inference testing.
+8. Prediction testing.
+9. Optimization testing.
+10. End-to-end application testing.
+Test edge cases:
+- Empty videos.
+- Invalid images.
+- Unsupported formats.
+- Corrupted files.
+- Very long videos.
+- No people detected.
+- Severe occlusion.
+- Missing operational information.
+- Zero active counters.
+- Invalid service rates.
+- Missing timestamps.
+- Camera disconnection.
+- Model failure.
+The application must fail safely and display understandable error messages.
+
+Do not mark the project complete merely because the dashboard opens.
+
+PART 15 – PHASE 14: PERFORMANCE AND DEPLOYMENT
+Optimize:
+- Video frame processing.
+- Model inference.
+- Memory usage.
+- GPU/CPU execution.
+- Database queries.
+- API latency.
+- Dashboard responsiveness.
+Measure:
+- Average FPS.
+- Processing latency.
+- Peak memory usage.
+- Model inference time.
+- Video throughput.
+- API response time.
+Support both CPU and GPU environments where practical.
+
+Provide clear setup instructions.
+
+If the existing project is hosted on Hugging Face Spaces, preserve or improve compatibility with the deployment environment.
+
+Do not claim real-time capability unless it has been tested.
+
+Do not claim multi-camera support unless the implementation and synchronization have been verified.
+
+PART 16 – PHASE 15: RESEARCH DOCUMENTATION AND PUBLICATION PREPARATION
+Create the following documents:
+1. FINAL_ABSTRACT.md
+2. INTRODUCTION.md
+3. PROBLEM_STATEMENT.md
+4. RESEARCH_OBJECTIVES.md
+5. LITERATURE_REVIEW.md
+6. RESEARCH_GAP.md
+7. PROPOSED_METHODOLOGY.md
+8. SYSTEM_ARCHITECTURE.md
+9. MATHEMATICAL_FORMULATION.md
+10. DATASET_DESCRIPTION.md
+11. EXPERIMENTAL_SETUP.md
+12. RESULTS_AND_DISCUSSION.md
+13. ABLATION_STUDY.md
+14. NOVELTY_AND_CONTRIBUTIONS.md
+15. LIMITATIONS.md
+16. FUTURE_WORK.md
+17. CONCLUSION.md
+18. REFERENCES.bib
+19. REPRODUCIBILITY_GUIDE.md
+20. FINAL_IMPLEMENTATION_AUDIT.md
+Include:
+- Architecture diagrams.
+- Methodology diagrams.
+- Mathematical definitions.
+- Experimental tables.
+- Performance graphs.
+- Dataset descriptions.
+- Model comparisons.
+- Ablation results.
+- Limitations.
+- Reproducibility instructions.
+Only include experimentally verified results in the final paper.
+
+Clearly distinguish proposed features, implemented features, simulated experiments and real-world validation.
+
+PART 17 – STRICT DEVELOPMENT RULES
+Follow these rules throughout the project.
+1. Never delete the original project without a verified backup.
+2. Never overwrite working functionality without a reason.
+3. Never fabricate data, results or research references.
+4. Never hardcode predictions to make the dashboard look functional.
+5. Never claim a feature is implemented before testing it.
+6. Never claim an algorithm is novel simply because it is new to this repository.
+7. Never use random train-test splitting for temporally dependent queue data.
+8. Never calculate individual waiting times using only the total crowd count.
+9. Never confuse crowd count with the number of people actually waiting.
+10. Never use social-distance estimation as a substitute for queue-state estimation.
+11. Never recommend activating a counter without checking operational constraints.
+12. Never expose sensitive customer information.
+13. Never silently ignore missing input information.
+14. Never claim publication readiness without experimental evidence.
+15. Keep all model and dataset sources documented.
+16. Keep all dependencies and setup instructions reproducible.
+17. Use actual model outputs throughout the application.
+18. Make uncertainty and limitations visible to users.
+19. Maintain an implementation tracker.
+20. Test each module before moving to the next stage.
+
+PART 18 – EXECUTION STRATEGY
+Do not attempt to implement everything in one uncontrolled code-generation operation.
+
+Work in the following sequence.
+Stage 1: Audit
+Inspect the complete project and produce the audit documents.
+Stage 2: Research
+Investigate related work and validate the research gap.
+Stage 3: Architecture
+Design the final modular architecture and data flow.
+Stage 4: Computer vision
+Implement and test person detection, tracking and queue-region analysis.
+Stage 5: Uncertainty
+Develop and validate uncertainty-aware queue-state estimation.
+Stage 6: Prediction
+Implement queueing-theory baselines and hybrid waiting-time prediction.
+Stage 7: Decision support
+Implement adaptive counter allocation and confidence-aware recommendations.
+Stage 8: Dashboard integration
+Integrate the research modules into the existing application.
+Stage 9: Experiments
+Run all comparative experiments, robustness tests and ablation studies.
+Stage 10: Final validation
+Perform a complete technical audit and resolve all critical issues.
+Stage 11: Publication preparation
+Prepare reproducible results and the research paper documentation.
+
+After each stage:
+- Report completed work.
+- Report modified files.
+- Report newly created files.
+- Report tests executed.
+- Report actual test results.
+- Report unresolved problems.
+- Update the implementation tracker.
+If a stage is blocked by missing data, hardware, dependencies or permissions, report the exact blocker and continue with independent tasks where possible.
+
+PART 19 – FINAL ACCEPTANCE CRITERIA
+The project is considered implementation-complete only when the following are demonstrated.
+Computer vision
+- Real person detection works.
+- Tracking works across frames.
+- Queue-region analysis works.
+- Duplicate counting is controlled.
+- Queue-state outputs are validated.
+Uncertainty
+- Uncertainty estimation is implemented.
+- Calibration is evaluated.
+- Prediction intervals are evaluated.
+- Reliability under occlusion is tested.
+Prediction
+- Actual temporal queue data is used.
+- Waiting-time models are compared.
+- Multiple forecast horizons are tested.
+- Prediction intervals are evaluated.
+Decision support
+- Counter allocation optimization works.
+- Resource constraints are respected.
+- Recommendations are explainable.
+- Unreliable situations trigger cautious handling or abstention.
+Research validation
+- Appropriate baselines are evaluated.
+- Comparative experiments are completed.
+- Ablation studies are completed.
+- Cross-condition robustness is evaluated.
+- Limitations are documented.
+- Results are reproducible.
+Application
+- Existing useful features are preserved.
+- Backend and frontend work together.
+- All dashboard results are connected to actual computations.
+- Error handling is implemented.
+- Tests pass.
+- Setup and deployment documentation are available.
+Publication readiness
+- Research gap is supported by verified literature.
+- The contribution is clearly distinguished from existing research.
+- Experimental evidence supports the claims.
+- All references are verifiable.
+- No results are fabricated.
+Do not assign a 100% completion score unless all mandatory acceptance criteria have been verified.
+
+FINAL INSTRUCTION
+Begin with STAGE 1 – COMPLETE PROJECT FORENSIC AUDIT.
+
+Do not immediately start coding.
+
+First understand the actual downloaded Smart-PQTADA implementation.
+
+Then tell me:
+1. What is already working?
+2. What is partially implemented?
+3. What is missing?
+4. Which existing components should be retained?
+5. Which algorithms should be replaced?
+6. Which research modules must be developed?
+7. What is the actual research gap?
+8. What is the proposed final architecture?
+9. What datasets and annotations are required?
+10. What is the complete development sequence?
+After presenting the audit, prepare the implementation plan and begin the work stage by stage.
+
+OUR FINAL GOAL: Transform Smart-PQTADA from a basic public queue-monitoring application into a scientifically validated, uncertainty-aware predictive queue management and adaptive service-allocation framework, with a reproducible implementation and defensible research contributions.
+
+Work carefully, systematically and honestly. Prioritize scientific correctness, working implementation, reproducibility and measurable improvements over unnecessary complexity or impressive-looking features.
+
+
+
+
+
+4. Additional instructions: Do not let Google Studio make these mistakes
+The master prompt is the main instruction. I also recommend sending the following smaller prompts at the appropriate stages.
+Prompt A – After uploading the project
+
+Use this immediately after the master prompt if the agent starts coding without examining the repository.
+ Copy audit prompt
+Prompt B – After the audit is complete
+ Copy architecture prompt
+Prompt C – After implementation
+ Copy final audit prompt
+5. My recommended final research architecture
+This is the target architecture the coding agent should implement after inspecting the original project.
+Smart-PQTADA 2.0
+Target implementation architecture
+DATA ACQUISITION
+
+CCTV / Video / Image / Service Records
+
+
+COMPUTER VISION
+
+YOLO Detection + ByteTrack + Queue ROI
+
+
+QUEUE STATE
+
+Count, flow, density, arrivals and exits
+
+
+UNCERTAINTY
+
+Occlusion, errors, reliability and intervals
+
+
+
+
+HYBRID PREDICTION ENGINE
+
+Queueing Theory + Machine Learning + Temporal Forecasting
+
+
+UNCERTAINTY-AWARE DECISION ENGINE
+
+Cost-Constrained Counter Allocation + Abstention
+
+
+INTELLIGENT QUEUE MANAGEMENT
+
+Predictions · Alerts · Recommendations · Analytics
+
+
+6. How we will judge whether the improvement succeeded
+These are the critical research metrics I want the implementation to produce.
+Component	Primary metrics
+Detection	mAP, precision, recall
+Tracking	IDF1, HOTA
+Queue estimation	MAE, RMSE
+Uncertainty	Coverage, interval width, calibration
+Waiting-time prediction	MAE, RMSE, pinball loss
+Congestion forecasting	MAE, F1
+Counter allocation	Average waiting time, P90 waiting time, cost
+Performance	FPS, latency, memory
+
+The most important result will not be the number of features. It will be whether the proposed full framework outperforms its baselines and whether its uncertainty estimates actually improve the reliability of decisions.
+7. Final recommendation: How we should proceed
+I suggest three major rules for the entire development:
+1. Do not rebuild blindly. Preserve and improve the existing application based on the actual forensic audit.
+2. Do not chase features. Focus on the central research contribution and measurable performance.
+3. Do not write the final paper before results exist. Build, test, validate and then write the paper.
+The research literature already shows that crowd counting, visual queue tracking, waiting-time prediction and staffing optimization have individual precedents. Our job is to prove whether the proposed integration and uncertainty propagation provide a meaningful improvement. 
+
+IEEE Xplore+3
+
+One thing I need from you for the next stage: Upload the actual downloaded Smart-PQTADA ZIP file here, not just the previous strategy document. Then I can inspect its actual source code and help you compare the coding agent's forensic audit against the real implementation.

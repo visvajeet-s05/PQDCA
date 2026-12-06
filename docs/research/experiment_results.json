@@ -1,0 +1,313 @@
+{
+  "generatedAtIso": "2026-12-05T15:27:26.183Z",
+  "seedsEvaluated": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "disclaimer": "All metrics below are computed deterministically by executing real TypeScript algorithms on controlled discrete-event queue simulations and synthetic multi-frame ROI benchmarks. External real-world CCTV datasets (MOT17/ShanghaiTech/custom annotated service logs) are not bundled in this environment.",
+  "experimentA_DetectionSimulation": [
+    {
+      "method": "HOG + SVM (v1.0 Baseline, Synthetic Crowd Bench)",
+      "metrics": {
+        "Precision": 0.837,
+        "Recall": 0.661,
+        "F1 / Proxy mAP@0.5": 0.739,
+        "Note": "Controlled 120-frame scene simulation"
+      }
+    },
+    {
+      "method": "COCO-SSD + Two-Stage Low-Conf Retention (2.0)",
+      "metrics": {
+        "Precision": 0.998,
+        "Recall": 0.938,
+        "F1 / Proxy mAP@0.5": 0.967,
+        "Tracker Recoveries": 43
+      }
+    }
+  ],
+  "experimentB_QueueEstimation": [
+    {
+      "method": "Basic Detection Count (All Visible, v1.0)",
+      "metrics": {
+        "MAE": 1.208,
+        "RMSE": 1.405,
+        "Bias": 1.042,
+        "Entry/Exit Event Acc": "N/A (no tracking)"
+      }
+    },
+    {
+      "method": "Detection + ROI Filter (No Low-Conf Recovery)",
+      "metrics": {
+        "MAE": 1.1,
+        "RMSE": 1.803,
+        "Bias": -1.1,
+        "Entry/Exit Event Acc": "N/A (no tracking)"
+      }
+    },
+    {
+      "method": "Proposed ByteTrack + ROI State Estimator (2.0)",
+      "metrics": {
+        "MAE": 0.742,
+        "RMSE": 1.122,
+        "Bias": -0.742,
+        "Entry/Exit Event Acc": "100%"
+      }
+    }
+  ],
+  "experimentC_Uncertainty": [
+    {
+      "method": "Uncalibrated Fixed Band (±1 person)",
+      "metrics": {
+        "MAE": 1.847,
+        "Bias": -1.819,
+        "Coverage (Target 90%)": "56.94%",
+        "Mean Width": 1.78,
+        "ECE": 0.331
+      }
+    },
+    {
+      "method": "Standard Split Conformal (Exchangeable)",
+      "metrics": {
+        "MAE": 1.847,
+        "Bias": -1.819,
+        "Coverage (Target 90%)": "95.83%",
+        "Mean Width": 8.65,
+        "ECE": 0.058
+      }
+    },
+    {
+      "method": "Proposed Occlusion-Calibrated NEX-CP (2.0)",
+      "metrics": {
+        "MAE": 0.867,
+        "Bias": -0.494,
+        "Coverage (Target 90%)": "98.61%",
+        "Mean Width": 4.53,
+        "ECE": 0.086,
+        "High-Occlusion Coverage": "97.96%"
+      }
+    }
+  ],
+  "experimentD_WaitingTimePrediction": [
+    {
+      "method": "v1.0 Linear (Q*s, c=1)",
+      "metrics": {
+        "MAE (5-seed mean±sd)": "13.109 ± 10.641",
+        "RMSE (5-seed mean±sd)": "15.95 ± 11.793"
+      }
+    },
+    {
+      "method": "Queueing Theory (M/M/c)",
+      "metrics": {
+        "MAE (5-seed mean±sd)": "3.599 ± 2.602",
+        "RMSE (5-seed mean±sd)": "4.861 ± 3.066"
+      }
+    },
+    {
+      "method": "Historical Average",
+      "metrics": {
+        "MAE (5-seed mean±sd)": "14.868 ± 4.92",
+        "RMSE (5-seed mean±sd)": "16.43 ± 5.454"
+      }
+    },
+    {
+      "method": "Linear Regression (Ridge)",
+      "metrics": {
+        "MAE (5-seed mean±sd)": "1.238 ± 0.484",
+        "RMSE (5-seed mean±sd)": "1.619 ± 0.586"
+      }
+    },
+    {
+      "method": "Random Forest",
+      "metrics": {
+        "MAE (5-seed mean±sd)": "1.579 ± 0.861",
+        "RMSE (5-seed mean±sd)": "2.116 ± 1.266"
+      }
+    },
+    {
+      "method": "XGBoost-Style GBDT",
+      "metrics": {
+        "MAE (5-seed mean±sd)": "1.561 ± 0.655",
+        "RMSE (5-seed mean±sd)": "2.01 ± 0.912",
+        "90% Split-CP Coverage": "87.5%"
+      }
+    },
+    {
+      "method": "Temporal State-Space (LSTM-equiv)",
+      "metrics": {
+        "MAE (5-seed mean±sd)": "1.246 ± 0.465",
+        "RMSE (5-seed mean±sd)": "1.629 ± 0.547"
+      }
+    },
+    {
+      "method": "Proposed Hybrid (M/M/c + GBDT + NEX-CP)",
+      "metrics": {
+        "MAE (5-seed mean±sd)": "1.324 ± 0.697",
+        "RMSE (5-seed mean±sd)": "1.68 ± 0.823",
+        "Pinball (0.1/0.9)": "0.318 / 0.496",
+        "90% Coverage": "90.28%"
+      }
+    }
+  ],
+  "experimentE_HorizonForecasting": [
+    {
+      "method": "5-minute horizon",
+      "metrics": {
+        "MAE": 3.223,
+        "RMSE": 5.48,
+        "Coverage (%)": "93.06%",
+        "Mean Width (min)": 17.99,
+        "Winkler Score": 24.15
+      }
+    },
+    {
+      "method": "15-minute horizon",
+      "metrics": {
+        "MAE": 5.981,
+        "RMSE": 9.018,
+        "Coverage (%)": "100%",
+        "Mean Width (min)": 34.01,
+        "Winkler Score": 34.01
+      }
+    },
+    {
+      "method": "30-minute horizon",
+      "metrics": {
+        "MAE": 10.332,
+        "RMSE": 14.156,
+        "Coverage (%)": "100%",
+        "Mean Width (min)": 45.48,
+        "Winkler Score": 45.48
+      }
+    }
+  ],
+  "experimentF_CounterAllocation": [
+    {
+      "method": "Fixed Staffing (c=2)",
+      "metrics": {
+        "Avg Wait (min)": 21.48,
+        "P90 Wait (min)": 50.65,
+        "Staff Cost (units)": 43.2,
+        "SLA Overflow (%)": "65.28%",
+        "Avg Utilization (%)": "58%",
+        "Abstentions": 0
+      }
+    },
+    {
+      "method": "Rule-Based (Q_obs > 10 → +1)",
+      "metrics": {
+        "Avg Wait (min)": 13.46,
+        "P90 Wait (min)": 27.09,
+        "Staff Cost (units)": 56.1,
+        "SLA Overflow (%)": "62.5%",
+        "Avg Utilization (%)": "47.36%",
+        "Abstentions": 0
+      }
+    },
+    {
+      "method": "Deterministic Queueing (No Uncertainty)",
+      "metrics": {
+        "Avg Wait (min)": 7.78,
+        "P90 Wait (min)": 16.06,
+        "Staff Cost (units)": 92.1,
+        "SLA Overflow (%)": "37.5%",
+        "Avg Utilization (%)": "30.96%",
+        "Abstentions": 0
+      }
+    },
+    {
+      "method": "Proposed Uncertainty-Aware J(x) + Abstention",
+      "metrics": {
+        "Avg Wait (min)": 12.5,
+        "P90 Wait (min)": 44.05,
+        "Staff Cost (units)": 83.1,
+        "SLA Overflow (%)": "37.5%",
+        "Avg Utilization (%)": "38.13%",
+        "Abstentions": 11
+      }
+    }
+  ],
+  "experimentG_Robustness": [
+    {
+      "method": "Nominal Clear Scene (Low Occlusion)",
+      "metrics": {
+        "MAE": 1.144,
+        "RMSE": 1.493,
+        "90% Coverage": "98.33%",
+        "Mean Width (min)": 7.7
+      }
+    },
+    {
+      "method": "Mixed Occlusion + Arrival Surge",
+      "metrics": {
+        "MAE": 2.13,
+        "RMSE": 2.608,
+        "90% Coverage": "100%",
+        "Mean Width (min)": 24.66
+      }
+    },
+    {
+      "method": "Severe Occlusion + Surge Stress",
+      "metrics": {
+        "MAE": 2.672,
+        "RMSE": 3.423,
+        "90% Coverage": "100%",
+        "Mean Width (min)": 28.5
+      }
+    }
+  ],
+  "experimentH_Ablation": [
+    {
+      "method": "w/o Queueing-Theory Features",
+      "metrics": {
+        "MAE": 8.616,
+        "RMSE": 9.469
+      }
+    },
+    {
+      "method": "w/o Occlusion Uncertainty Calibration",
+      "metrics": {
+        "MAE": 2.55,
+        "RMSE": 3.495
+      }
+    },
+    {
+      "method": "w/o ML Residual Correction (Pure M/M/c)",
+      "metrics": {
+        "MAE": 4.188,
+        "RMSE": 5.912
+      }
+    },
+    {
+      "method": "Full Proposed Smart-PQTADA 2.0",
+      "metrics": {
+        "MAE": 2.64,
+        "RMSE": 3.486
+      }
+    }
+  ],
+  "statisticalValidation": [
+    {
+      "comparison": "M/M/c Baseline AbsError minus Proposed Hybrid AbsError",
+      "meanDiff": 3.536,
+      "stdDiff": 4.742,
+      "ci95Low": 2.441,
+      "ci95High": 4.631,
+      "tStat": 6.327,
+      "cohensD": 0.746,
+      "significantAt05": true
+    },
+    {
+      "comparison": "Standalone GBDT AbsError minus Proposed Hybrid AbsError",
+      "meanDiff": 0.478,
+      "stdDiff": 2.169,
+      "ci95Low": -0.023,
+      "ci95High": 0.98,
+      "tStat": 1.872,
+      "cohensD": 0.221,
+      "significantAt05": false
+    }
+  ]
+}

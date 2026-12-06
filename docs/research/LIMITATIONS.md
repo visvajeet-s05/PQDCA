@@ -1,0 +1,6 @@
+# Limitations
+
+1. **Absence of Bundled Real-World Annotated CCTV Benchmarks**: Because no `.mp4` CCTV datasets or timestamped service logs were bundled in the imported workspace, Experiments A–H validate our pipeline on deterministic controlled discrete-event simulations and synthetic multi-frame tracking scenes rather than external real-world datasets such as MOT17 or ShanghaiTech.
+2. **Client-Side Detector Ceiling**: Browser TensorFlow.js `COCO-SSD` (`lite_mobilenet_v2` / `mobilenet_v2`) trades dense-crowd recall for zero-backend browser portability; in extreme overhead crowds (`DensityEstimator` threshold `meanOverlap > 0.28`), dedicated head-point crowd models (e.g., P2PNet or CSRNet) are required.
+3. **Simulated Statistical Comparison Boundaries**: While the Hybrid predictor significantly outperforms $M/M/c$ (`t = 6.327, p < 0.05`), its point-MAE difference over standalone GBDT (`0.478 min`, `t = 1.872`) is statistically marginal on stationary residual variance; its primary advantage lies in physics extrapolation during unseen surges and tighter 90% empirical coverage (`90.28%` vs. `87.5%`).
+4. **Heuristic Pixel-to-Meter Calibration**: Without homography camera calibration points, physical queue length (meters) and density (persons/m²) rely on normalized bounding-box height heuristics rather than metric ground-plane projection.

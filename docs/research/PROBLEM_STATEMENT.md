@@ -1,0 +1,8 @@
+# Problem Statement
+
+Given a continuous or sampled visual stream $\{I_t\}_{t=1}^T$ observing a multi-counter public service facility with configurable waiting Region-of-Interest (ROI) $\Omega_{\text{wait}}$, service zone $\Omega_{\text{srv}}$, active counters $c_t \in [c_{\min}, \min(c_{\max}, N_{\text{staff}})]$, per-counter service rate $\mu$, and waiting-time SLA limit $W_{\text{SLA}}$, the problem is to jointly solve four coupled subproblems under partial visual occlusion and non-stationary arrival demand:
+
+1. **Role-Separated Queue State Estimation**: Partition tracked pedestrian identities into waiting ($Q^{\text{obs}}_t$), being-served ($S_t$), walk-through ($P_t$), and outside individuals, rather than using raw crowd count $N_t$.
+2. **Uncertainty-Aware Calibration**: Estimate an occlusion-corrected queue state $\hat{Q}_t$ and finite-sample distribution-free prediction interval $[\hat{Q}_{t,\text{low}}, \hat{Q}_{t,\text{high}}]$ satisfying $\mathbb{P}(Q^{\text{true}}_t \in [\hat{Q}_{t,\text{low}}, \hat{Q}_{t,\text{high}}]) \approx 1 - \alpha$ despite temporal non-exchangeability.
+3. **Multi-Horizon Waiting-Time Prediction**: Predict current and future waiting times $\hat{W}_{t+h}$ ($h \in \{0, 5, 15, 30\}$ min) with calibrated intervals $[\hat{W}_{t+h,\text{low}}, \hat{W}_{t+h,\text{high}}]$ when temporal arrival history is available, while explicitly suppressing multi-step temporal extrapolation on isolated static images.
+4. **Risk-Bounded Adaptive Counter Allocation with Abstention**: Select a feasible counter count $x^*_t$ minimizing expected wait, staffing cost, and upper-bound SLA violation risk, or issue `ABSTAIN` requesting human verification whenever observation reliability $r_t$ falls below calibrated safety thresholds.

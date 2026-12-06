@@ -1,0 +1,7 @@
+# Research Objectives
+
+1. **RO1 — Accurate Visual Queue-State Separation**: Replace single-frame full-image pedestrian counting with TensorFlow.js `COCO-SSD` low-confidence retention, two-stage `ByteTrack` tracking, and ROI spatial-velocity classification to isolate waiting customers from served and walk-through individuals.
+2. **RO2 — Multi-Source Visual Uncertainty Quantification**: Derive a unified reliability metric from bounding-box overlap occlusion, low-confidence track ratio, estimated ID switches, and pixel-level brightness/blur diagnostics, paired with occlusion-calibrated non-exchangeable conformal (NEX-CP) bounds.
+3. **RO3 — Physics-Informed Hybrid Queue Forecasting**: Combine $M/M/c$ Erlang-C queueing dynamics with chronologically trained machine learning residual models and normalized NEX-CP intervals across 5-, 15-, and 30-minute horizons.
+4. **RO4 — Constrained Adaptive Service Allocation**: Formulate and evaluate a cost- and SLA-risk-aware counter optimization objective $J(x) = \alpha W(x) + \beta C(x) + \gamma R(x)$ subject to staffing limits, operating hours, and mandatory administrator approval.
+5. **RO5 — Confidence-Aware Decision Safety & Reproducibility**: Implement a four-tier policy (`RECOMMEND`, `CAUTIOUS`, `ABSTAIN`, `MAINTAIN`) with causal explanations and validate all components via unit tests (`npm test`) and multi-seed controlled experiments (`npm run experiments`).
